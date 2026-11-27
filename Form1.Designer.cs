@@ -37,12 +37,12 @@
             label2 = new Label();
             label1 = new Label();
             groupBox2 = new GroupBox();
+            label7 = new Label();
+            label6 = new Label();
             trackBar2 = new TrackBar();
             label5 = new Label();
             label4 = new Label();
             trackBar1 = new TrackBar();
-            label6 = new Label();
-            label7 = new Label();
             groupBox3 = new GroupBox();
             groupBox4 = new GroupBox();
             groupBox5 = new GroupBox();
@@ -142,6 +142,24 @@
             groupBox2.TabStop = false;
             groupBox2.Text = "Contorl Panels";
             // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(198, 140);
+            label7.Name = "label7";
+            label7.Size = new Size(38, 15);
+            label7.TabIndex = 9;
+            label7.Text = "label7";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(6, 143);
+            label6.Name = "label6";
+            label6.Size = new Size(38, 15);
+            label6.TabIndex = 8;
+            label6.Text = "label6";
+            // 
             // trackBar2
             // 
             trackBar2.Location = new Point(147, 64);
@@ -176,24 +194,6 @@
             trackBar1.Size = new Size(45, 196);
             trackBar1.TabIndex = 4;
             // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(6, 143);
-            label6.Name = "label6";
-            label6.Size = new Size(38, 15);
-            label6.TabIndex = 8;
-            label6.Text = "label6";
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(198, 140);
-            label7.Name = "label7";
-            label7.Size = new Size(38, 15);
-            label7.TabIndex = 9;
-            label7.Text = "label7";
-            // 
             // groupBox3
             // 
             groupBox3.Location = new Point(299, 26);
@@ -214,7 +214,7 @@
             // 
             // groupBox5
             // 
-            groupBox5.Location = new Point(299, 216);
+            groupBox5.Location = new Point(285, 216);
             groupBox5.Name = "groupBox5";
             groupBox5.Size = new Size(680, 326);
             groupBox5.TabIndex = 5;

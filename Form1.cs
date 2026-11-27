@@ -1,6 +1,8 @@
 using System.Text;
 using System.Net;
 using System.Net.Sockets;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Air_Traffic
 {
@@ -17,23 +19,5 @@ namespace Air_Traffic
 
         }
 
-        TcpClient client = new TcpClient("127.0.0.1", port);
-
-        NetworkStream stream = client.GetStream();
-
-        string message = "Hello, Server!";
-
-        byte[] data = Encoding.ASCII.GetBytes(message);
-        stream.Write(data, 0, data.Length);
-
-
-        byte[] buffer = new byte[256];
-
-        
-        int num_bytes = stream.Read(buffer, 0, 256);
-
-        string response = Encoding.ASCII.GetString(buffer, 0, num_bytes);
-
-        Console.WriteLine("Received message: " + response);
     }
 }
