@@ -1,14 +1,17 @@
+using Messaging;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Messaging;
+using static System.Net.Mime.MediaTypeNames;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Air_Traffic
 {
     public partial class Form1 : Form
     {
+        private Connections cont = new Connections();
         public Form1()
         {
             InitializeComponent();
@@ -21,7 +24,9 @@ namespace Air_Traffic
 
         private void Connect_Click(object sender, EventArgs e)
         {
-            Connection();
+            int PORT = int.Parse(Port.Text);
+            string ip = IP_Address.Text;
+            cont.Connect(ip, PORT);
         }
 
         private void Throttle_Scroll(object sender, EventArgs e)
@@ -40,43 +45,66 @@ namespace Air_Traffic
                 label7.Text = num + "%";
             }
 
+            SendControls();
 
         }
 
-        private void Connection()
+        private void SendControls()
         {
-            int PORT;
-            string IP_ADDRESS;
-            IP_ADDRESS = IP_Address.Text;
+          
 
-            PORT = int.Parse(Port.Text);
+            double throttle = Throttle.Value;
+            double pitch = Elevator_Pitch.Value;
 
-
-            TcpClient client = new TcpClient(IP_ADDRESS, PORT);
-
-            NetworkStream stream = client.GetStream();
-
-
+            ControlsUpdate update = new ControlsUpdate(throttle, pitch);
+            string json = JsonSerializer.Serialize(update, AppJsonContext.Default.ControlsUpdate);
+            cont.Send(json);
         }
     }
-    // Class
-    namespace Messaging
+
+    public class Connections
     {
-        public class ControlsUpdate
+
+
+        private TcpClient client;
+        private NetworkStream stream;
+
+
+        public void Connect(string ip, int port)
         {
-
-            public double Throttle { get; set; } = 0;
-            public double Elevator_Pitch { get; set; } = 0;
-
-
-            public ControlsUpdate(double newThrottle, double newElevatorPitch)
-            {
-                Throttle = newThrottle;
-                Elevator_Pitch = newElevatorPitch;
-            }
+             client = new TcpClient(ip, port);
+             stream = client.GetStream();
         }
 
+        public void Send(string message)
+        {
+         
+            byte[] data = Encoding.ASCII.GetBytes(message);
+             stream.Write(data, 0, data.Length);
+        }
     }
 
+  
+    [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
+    [JsonSerializable(typeof(ControlsUpdate))]
+    internal partial class AppJsonContext : JsonSerializerContext { }
+}
 
+namespace Messaging
+{
+    public class ControlsUpdate
+    {
+        public double Throttle { get; set; } = 0;
+        public double ElevatorPitch { get; set; } = 0;  
+        public ControlsUpdate(double newThrottle, double newElevatorPitch)
+        {
+            Throttle = newThrottle;
+            ElevatorPitch = newElevatorPitch;
+        }
+    }
+
+    public class TelemetryUpdate
+    {
+       
+    }
 }
