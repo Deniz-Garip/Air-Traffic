@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
+            Connect_Statu = new Label();
             Disconnect = new Button();
             Connect = new Button();
             label3 = new Label();
@@ -44,16 +45,32 @@
             label4 = new Label();
             Throttle = new TrackBar();
             groupBox3 = new GroupBox();
+            textBox7 = new TextBox();
+            textBox6 = new TextBox();
+            textBox5 = new TextBox();
+            textBox4 = new TextBox();
+            textBox3 = new TextBox();
+            textBox2 = new TextBox();
+            textBox1 = new TextBox();
+            label14 = new Label();
+            label13 = new Label();
+            label12 = new Label();
+            label11 = new Label();
+            label10 = new Label();
+            label9 = new Label();
+            label8 = new Label();
             groupBox4 = new GroupBox();
             groupBox5 = new GroupBox();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Elevator_Pitch).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Throttle).BeginInit();
+            groupBox3.SuspendLayout();
             SuspendLayout();
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(Connect_Statu);
             groupBox1.Controls.Add(Disconnect);
             groupBox1.Controls.Add(Connect);
             groupBox1.Controls.Add(label3);
@@ -68,18 +85,27 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Connection";
             // 
+            // Connect_Statu
+            // 
+            Connect_Statu.AutoSize = true;
+            Connect_Statu.Location = new Point(125, 113);
+            Connect_Statu.Name = "Connect_Statu";
+            Connect_Statu.Size = new Size(0, 15);
+            Connect_Statu.TabIndex = 12;
+            // 
             // Disconnect
             // 
-            Disconnect.Location = new Point(126, 144);
+            Disconnect.Location = new Point(115, 144);
             Disconnect.Name = "Disconnect";
             Disconnect.Size = new Size(75, 23);
             Disconnect.TabIndex = 11;
             Disconnect.Text = "Disconnect";
             Disconnect.UseVisualStyleBackColor = true;
+            Disconnect.Click += Connect_Click;
             // 
             // Connect
             // 
-            Connect.Location = new Point(33, 144);
+            Connect.Location = new Point(20, 144);
             Connect.Name = "Connect";
             Connect.Size = new Size(75, 23);
             Connect.TabIndex = 10;
@@ -205,30 +231,156 @@
             // 
             // groupBox3
             // 
-            groupBox3.Location = new Point(299, 26);
+            groupBox3.Controls.Add(textBox7);
+            groupBox3.Controls.Add(textBox6);
+            groupBox3.Controls.Add(textBox5);
+            groupBox3.Controls.Add(textBox4);
+            groupBox3.Controls.Add(textBox3);
+            groupBox3.Controls.Add(textBox2);
+            groupBox3.Controls.Add(textBox1);
+            groupBox3.Controls.Add(label14);
+            groupBox3.Controls.Add(label13);
+            groupBox3.Controls.Add(label12);
+            groupBox3.Controls.Add(label11);
+            groupBox3.Controls.Add(label10);
+            groupBox3.Controls.Add(label9);
+            groupBox3.Controls.Add(label8);
+            groupBox3.Location = new Point(270, 12);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(311, 113);
+            groupBox3.Size = new Size(222, 226);
             groupBox3.TabIndex = 4;
             groupBox3.TabStop = false;
-            groupBox3.Text = "groupBox3";
+            groupBox3.Text = "Current Telemetry Data";
+            // 
+            // textBox7
+            // 
+            textBox7.Location = new Point(102, 194);
+            textBox7.Name = "textBox7";
+            textBox7.Size = new Size(100, 23);
+            textBox7.TabIndex = 18;
+            // 
+            // textBox6
+            // 
+            textBox6.Location = new Point(102, 167);
+            textBox6.Name = "textBox6";
+            textBox6.Size = new Size(100, 23);
+            textBox6.TabIndex = 17;
+            // 
+            // textBox5
+            // 
+            textBox5.Location = new Point(102, 138);
+            textBox5.Name = "textBox5";
+            textBox5.Size = new Size(100, 23);
+            textBox5.TabIndex = 16;
+            // 
+            // textBox4
+            // 
+            textBox4.Location = new Point(102, 110);
+            textBox4.Name = "textBox4";
+            textBox4.Size = new Size(100, 23);
+            textBox4.TabIndex = 15;
+            // 
+            // textBox3
+            // 
+            textBox3.Location = new Point(102, 81);
+            textBox3.Name = "textBox3";
+            textBox3.Size = new Size(100, 23);
+            textBox3.TabIndex = 14;
+            // 
+            // textBox2
+            // 
+            textBox2.Location = new Point(102, 50);
+            textBox2.Name = "textBox2";
+            textBox2.Size = new Size(100, 23);
+            textBox2.TabIndex = 13;
+            // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(102, 23);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(100, 23);
+            textBox1.TabIndex = 12;
+            // 
+            // label14
+            // 
+            label14.AutoSize = true;
+            label14.Location = new Point(15, 197);
+            label14.Name = "label14";
+            label14.Size = new Size(83, 15);
+            label14.TabIndex = 6;
+            label14.Text = "Warning Code";
+            // 
+            // label13
+            // 
+            label13.AutoSize = true;
+            label13.Location = new Point(17, 166);
+            label13.Name = "label13";
+            label13.Size = new Size(79, 15);
+            label13.TabIndex = 5;
+            label13.Text = "Elevator Pitch";
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Location = new Point(17, 138);
+            label12.Name = "label12";
+            label12.Size = new Size(49, 15);
+            label12.TabIndex = 4;
+            label12.Text = "Throttle";
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Location = new Point(17, 110);
+            label11.Name = "label11";
+            label11.Size = new Size(80, 15);
+            label11.TabIndex = 3;
+            label11.Text = "Verrical Speed";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new Point(17, 81);
+            label10.Name = "label10";
+            label10.Size = new Size(34, 15);
+            label10.TabIndex = 2;
+            label10.Text = "Pitch";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new Point(17, 53);
+            label9.Name = "label9";
+            label9.Size = new Size(39, 15);
+            label9.TabIndex = 1;
+            label9.Text = "Speed";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(17, 25);
+            label8.Name = "label8";
+            label8.Size = new Size(49, 15);
+            label8.TabIndex = 0;
+            label8.Text = "Altitude";
             // 
             // groupBox4
             // 
-            groupBox4.Location = new Point(648, 43);
+            groupBox4.Location = new Point(527, 26);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(331, 96);
+            groupBox4.Size = new Size(414, 212);
             groupBox4.TabIndex = 5;
             groupBox4.TabStop = false;
             groupBox4.Text = "Warings";
             // 
             // groupBox5
             // 
-            groupBox5.Location = new Point(285, 216);
+            groupBox5.Location = new Point(285, 244);
             groupBox5.Name = "groupBox5";
-            groupBox5.Size = new Size(680, 326);
+            groupBox5.Size = new Size(680, 298);
             groupBox5.TabIndex = 5;
             groupBox5.TabStop = false;
-            groupBox5.Text = "groupBox5";
+            groupBox5.Text = "Telemetry History";
             // 
             // Form1
             // 
@@ -249,6 +401,8 @@
             groupBox2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)Elevator_Pitch).EndInit();
             ((System.ComponentModel.ISupportInitialize)Throttle).EndInit();
+            groupBox3.ResumeLayout(false);
+            groupBox3.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -271,5 +425,20 @@
         private GroupBox groupBox3;
         private GroupBox groupBox4;
         private GroupBox groupBox5;
+        private Label label13;
+        private Label label12;
+        private Label label11;
+        private Label label10;
+        private Label label9;
+        private Label label8;
+        private TextBox textBox7;
+        private TextBox textBox6;
+        private TextBox textBox5;
+        private TextBox textBox4;
+        private TextBox textBox3;
+        private TextBox textBox2;
+        private TextBox textBox1;
+        private Label label14;
+        private Label Connect_Statu;
     }
 }
