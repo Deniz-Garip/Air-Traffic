@@ -29,36 +29,36 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
-            button2 = new Button();
-            button1 = new Button();
+            Disconnect = new Button();
+            Connect = new Button();
             label3 = new Label();
-            textBox2 = new TextBox();
-            textBox1 = new TextBox();
+            Port = new TextBox();
+            IP_Address = new TextBox();
             label2 = new Label();
             label1 = new Label();
             groupBox2 = new GroupBox();
             label7 = new Label();
             label6 = new Label();
-            trackBar2 = new TrackBar();
+            Elevator_Pitch = new TrackBar();
             label5 = new Label();
             label4 = new Label();
-            trackBar1 = new TrackBar();
+            Throttle = new TrackBar();
             groupBox3 = new GroupBox();
             groupBox4 = new GroupBox();
             groupBox5 = new GroupBox();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)trackBar2).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)trackBar1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)Elevator_Pitch).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)Throttle).BeginInit();
             SuspendLayout();
             // 
             // groupBox1
             // 
-            groupBox1.Controls.Add(button2);
-            groupBox1.Controls.Add(button1);
+            groupBox1.Controls.Add(Disconnect);
+            groupBox1.Controls.Add(Connect);
             groupBox1.Controls.Add(label3);
-            groupBox1.Controls.Add(textBox2);
-            groupBox1.Controls.Add(textBox1);
+            groupBox1.Controls.Add(Port);
+            groupBox1.Controls.Add(IP_Address);
             groupBox1.Controls.Add(label2);
             groupBox1.Controls.Add(label1);
             groupBox1.Location = new Point(13, 12);
@@ -68,23 +68,24 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Connection";
             // 
-            // button2
+            // Disconnect
             // 
-            button2.Location = new Point(126, 144);
-            button2.Name = "button2";
-            button2.Size = new Size(75, 23);
-            button2.TabIndex = 11;
-            button2.Text = "Disconnect";
-            button2.UseVisualStyleBackColor = true;
+            Disconnect.Location = new Point(126, 144);
+            Disconnect.Name = "Disconnect";
+            Disconnect.Size = new Size(75, 23);
+            Disconnect.TabIndex = 11;
+            Disconnect.Text = "Disconnect";
+            Disconnect.UseVisualStyleBackColor = true;
             // 
-            // button1
+            // Connect
             // 
-            button1.Location = new Point(33, 144);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 10;
-            button1.Text = "Connect";
-            button1.UseVisualStyleBackColor = true;
+            Connect.Location = new Point(33, 144);
+            Connect.Name = "Connect";
+            Connect.Size = new Size(75, 23);
+            Connect.TabIndex = 10;
+            Connect.Text = "Connect";
+            Connect.UseVisualStyleBackColor = true;
+            Connect.Click += Connect_Click;
             // 
             // label3
             // 
@@ -95,19 +96,19 @@
             label3.TabIndex = 6;
             label3.Text = "Connetion Status";
             // 
-            // textBox2
+            // Port
             // 
-            textBox2.Location = new Point(101, 67);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(100, 23);
-            textBox2.TabIndex = 9;
+            Port.Location = new Point(101, 67);
+            Port.Name = "Port";
+            Port.Size = new Size(100, 23);
+            Port.TabIndex = 9;
             // 
-            // textBox1
+            // IP_Address
             // 
-            textBox1.Location = new Point(101, 31);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(100, 23);
-            textBox1.TabIndex = 7;
+            IP_Address.Location = new Point(101, 31);
+            IP_Address.Name = "IP_Address";
+            IP_Address.Size = new Size(100, 23);
+            IP_Address.TabIndex = 7;
             // 
             // label2
             // 
@@ -131,10 +132,10 @@
             // 
             groupBox2.Controls.Add(label7);
             groupBox2.Controls.Add(label6);
-            groupBox2.Controls.Add(trackBar2);
+            groupBox2.Controls.Add(Elevator_Pitch);
             groupBox2.Controls.Add(label5);
             groupBox2.Controls.Add(label4);
-            groupBox2.Controls.Add(trackBar1);
+            groupBox2.Controls.Add(Throttle);
             groupBox2.Location = new Point(13, 216);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(245, 326);
@@ -145,28 +146,32 @@
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(198, 140);
+            label7.Location = new Point(177, 152);
             label7.Name = "label7";
-            label7.Size = new Size(38, 15);
+            label7.Size = new Size(13, 15);
             label7.TabIndex = 9;
-            label7.Text = "label7";
+            label7.Text = "0";
             // 
             // label6
             // 
             label6.AutoSize = true;
             label6.Location = new Point(6, 143);
             label6.Name = "label6";
-            label6.Size = new Size(38, 15);
+            label6.Size = new Size(13, 15);
             label6.TabIndex = 8;
-            label6.Text = "label6";
+            label6.Text = "0";
             // 
-            // trackBar2
+            // Elevator_Pitch
             // 
-            trackBar2.Location = new Point(147, 64);
-            trackBar2.Name = "trackBar2";
-            trackBar2.Orientation = Orientation.Vertical;
-            trackBar2.Size = new Size(45, 196);
-            trackBar2.TabIndex = 7;
+            Elevator_Pitch.Location = new Point(126, 64);
+            Elevator_Pitch.Maximum = 5;
+            Elevator_Pitch.Minimum = -5;
+            Elevator_Pitch.Name = "Elevator_Pitch";
+            Elevator_Pitch.Orientation = Orientation.Vertical;
+            Elevator_Pitch.Size = new Size(45, 223);
+            Elevator_Pitch.TabIndex = 7;
+            Elevator_Pitch.TickStyle = TickStyle.Both;
+            Elevator_Pitch.Scroll += Throttle_Scroll;
             // 
             // label5
             // 
@@ -186,13 +191,17 @@
             label4.TabIndex = 4;
             label4.Text = "Throttle";
             // 
-            // trackBar1
+            // Throttle
             // 
-            trackBar1.Location = new Point(50, 64);
-            trackBar1.Name = "trackBar1";
-            trackBar1.Orientation = Orientation.Vertical;
-            trackBar1.Size = new Size(45, 196);
-            trackBar1.TabIndex = 4;
+            Throttle.Location = new Point(50, 64);
+            Throttle.Maximum = 100;
+            Throttle.Name = "Throttle";
+            Throttle.Orientation = Orientation.Vertical;
+            Throttle.Size = new Size(45, 223);
+            Throttle.TabIndex = 4;
+            Throttle.TickFrequency = 10;
+            Throttle.TickStyle = TickStyle.Both;
+            Throttle.Scroll += Throttle_Scroll;
             // 
             // groupBox3
             // 
@@ -205,9 +214,9 @@
             // 
             // groupBox4
             // 
-            groupBox4.Location = new Point(654, 39);
+            groupBox4.Location = new Point(648, 43);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(325, 100);
+            groupBox4.Size = new Size(331, 96);
             groupBox4.TabIndex = 5;
             groupBox4.TabStop = false;
             groupBox4.Text = "Warings";
@@ -238,25 +247,25 @@
             groupBox1.PerformLayout();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)trackBar2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)trackBar1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)Elevator_Pitch).EndInit();
+            ((System.ComponentModel.ISupportInitialize)Throttle).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
         private GroupBox groupBox1;
-        private Button button2;
-        private Button button1;
+        private Button Disconnect;
+        private Button Connect;
         private Label label3;
-        private TextBox textBox2;
-        private TextBox textBox1;
+        private TextBox Port;
+        private TextBox IP_Address;
         private Label label2;
         private Label label1;
         private GroupBox groupBox2;
-        private TrackBar trackBar1;
+        private TrackBar Throttle;
         private Label label5;
         private Label label4;
-        private TrackBar trackBar2;
+        private TrackBar Elevator_Pitch;
         private Label label7;
         private Label label6;
         private GroupBox groupBox3;
