@@ -30,26 +30,24 @@ namespace Air_Traffic
 
             Button button = (Button)sender;
 
-            if(found)
+            if (found)
             {
                 int PORT = int.Parse(Port.Text);
                 string ip = IP_Address.Text;
 
                 connect.Connect(ip, PORT);
                 conection(true);
-               
+
             }
             else
             {
                 connect.disconnect();
                 conection(false);
-             
+
             }
 
 
         }
-
-    
 
         private void Throttle_Scroll(object sender, EventArgs e)
         {
@@ -104,7 +102,10 @@ namespace Air_Traffic
             connect.Send(json);
         }
 
-     
+        private void listView2_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 
     public class Connections

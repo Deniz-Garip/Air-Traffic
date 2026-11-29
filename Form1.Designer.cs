@@ -28,6 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
+            ListViewItem listViewItem1 = new ListViewItem(" (Feet)");
+            ListViewItem listViewItem2 = new ListViewItem("");
             groupBox1 = new GroupBox();
             Connect_Statu = new Label();
             Disconnect = new Button();
@@ -60,12 +62,23 @@
             label9 = new Label();
             label8 = new Label();
             groupBox4 = new GroupBox();
+            listView1 = new ListView();
             groupBox5 = new GroupBox();
+            listView2 = new ListView();
+            columnHeader = new ColumnHeader();
+            columnHeader1 = new ColumnHeader();
+            columnHeader2 = new ColumnHeader();
+            columnHeader3 = new ColumnHeader();
+            columnHeader4 = new ColumnHeader();
+            columnHeader5 = new ColumnHeader();
+            columnHeader6 = new ColumnHeader();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Elevator_Pitch).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Throttle).BeginInit();
             groupBox3.SuspendLayout();
+            groupBox4.SuspendLayout();
+            groupBox5.SuspendLayout();
             SuspendLayout();
             // 
             // groupBox1
@@ -366,21 +379,82 @@
             // 
             // groupBox4
             // 
-            groupBox4.Location = new Point(527, 26);
+            groupBox4.Controls.Add(listView1);
+            groupBox4.Location = new Point(527, 37);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(414, 212);
+            groupBox4.Size = new Size(414, 201);
             groupBox4.TabIndex = 5;
             groupBox4.TabStop = false;
             groupBox4.Text = "Warings";
             // 
+            // listView1
+            // 
+            listView1.Dock = DockStyle.Fill;
+            listView1.FullRowSelect = true;
+            listView1.Location = new Point(3, 19);
+            listView1.Name = "listView1";
+            listView1.Size = new Size(408, 179);
+            listView1.TabIndex = 0;
+            listView1.UseCompatibleStateImageBehavior = false;
+            listView1.View = View.Details;
+            // 
             // groupBox5
             // 
+            groupBox5.Controls.Add(listView2);
             groupBox5.Location = new Point(285, 244);
             groupBox5.Name = "groupBox5";
-            groupBox5.Size = new Size(680, 298);
+            groupBox5.Size = new Size(678, 298);
             groupBox5.TabIndex = 5;
             groupBox5.TabStop = false;
             groupBox5.Text = "Telemetry History";
+            // 
+            // listView2
+            // 
+            listView2.Columns.AddRange(new ColumnHeader[] { columnHeader, columnHeader1, columnHeader2, columnHeader3, columnHeader4, columnHeader5, columnHeader6 });
+            listView2.Dock = DockStyle.Fill;
+            listView2.FullRowSelect = true;
+            listView2.GridLines = true;
+            listView2.Items.AddRange(new ListViewItem[] { listViewItem1, listViewItem2 });
+            listView2.Location = new Point(3, 19);
+            listView2.Name = "listView2";
+            listView2.Size = new Size(672, 276);
+            listView2.TabIndex = 0;
+            listView2.UseCompatibleStateImageBehavior = false;
+            listView2.View = View.Details;
+            listView2.SelectedIndexChanged += listView2_SelectedIndexChanged;
+            // 
+            // columnHeader
+            // 
+            columnHeader.Text = "Altitude";
+            // 
+            // columnHeader1
+            // 
+            columnHeader1.Text = "Air Speed";
+            columnHeader1.Width = 70;
+            // 
+            // columnHeader2
+            // 
+            columnHeader2.Text = "Pitch Angle";
+            columnHeader2.Width = 100;
+            // 
+            // columnHeader3
+            // 
+            columnHeader3.Text = "Verrical Speed";
+            columnHeader3.Width = 100;
+            // 
+            // columnHeader4
+            // 
+            columnHeader4.Text = "Throttle";
+            // 
+            // columnHeader5
+            // 
+            columnHeader5.Text = "Elevator Pitch";
+            columnHeader5.Width = 100;
+            // 
+            // columnHeader6
+            // 
+            columnHeader6.Text = "Warning Code";
+            columnHeader6.Width = 100;
             // 
             // Form1
             // 
@@ -403,6 +477,8 @@
             ((System.ComponentModel.ISupportInitialize)Throttle).EndInit();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
+            groupBox4.ResumeLayout(false);
+            groupBox5.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -440,5 +516,14 @@
         private TextBox textBox1;
         private Label label14;
         private Label Connect_Statu;
+        private ListView listView1;
+        private ListView listView2;
+        private ColumnHeader columnHeader;
+        private ColumnHeader columnHeader1;
+        private ColumnHeader columnHeader2;
+        private ColumnHeader columnHeader3;
+        private ColumnHeader columnHeader4;
+        private ColumnHeader columnHeader5;
+        private ColumnHeader columnHeader6;
     }
 }
