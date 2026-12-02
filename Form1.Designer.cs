@@ -28,8 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            ListViewItem listViewItem1 = new ListViewItem(" (Feet)");
-            ListViewItem listViewItem2 = new ListViewItem("");
             groupBox1 = new GroupBox();
             Connect_Statu = new Label();
             Disconnect = new Button();
@@ -62,23 +60,22 @@
             label9 = new Label();
             label8 = new Label();
             groupBox4 = new GroupBox();
-            listView1 = new ListView();
             groupBox5 = new GroupBox();
-            listView2 = new ListView();
-            columnHeader = new ColumnHeader();
-            columnHeader1 = new ColumnHeader();
-            columnHeader2 = new ColumnHeader();
-            columnHeader3 = new ColumnHeader();
-            columnHeader4 = new ColumnHeader();
-            columnHeader5 = new ColumnHeader();
-            columnHeader6 = new ColumnHeader();
+            dataGridView1 = new DataGridView();
+            Altitude = new DataGridViewTextBoxColumn();
+            Speed = new DataGridViewTextBoxColumn();
+            Pitch = new DataGridViewTextBoxColumn();
+            Vertical_Speed = new DataGridViewTextBoxColumn();
+            Column4 = new DataGridViewTextBoxColumn();
+            Column5 = new DataGridViewTextBoxColumn();
+            Warning_Code = new DataGridViewTextBoxColumn();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Elevator_Pitch).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Throttle).BeginInit();
             groupBox3.SuspendLayout();
-            groupBox4.SuspendLayout();
             groupBox5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // groupBox1
@@ -379,7 +376,6 @@
             // 
             // groupBox4
             // 
-            groupBox4.Controls.Add(listView1);
             groupBox4.Location = new Point(527, 37);
             groupBox4.Name = "groupBox4";
             groupBox4.Size = new Size(414, 201);
@@ -387,74 +383,59 @@
             groupBox4.TabStop = false;
             groupBox4.Text = "Warings";
             // 
-            // listView1
-            // 
-            listView1.Dock = DockStyle.Fill;
-            listView1.FullRowSelect = true;
-            listView1.Location = new Point(3, 19);
-            listView1.Name = "listView1";
-            listView1.Size = new Size(408, 179);
-            listView1.TabIndex = 0;
-            listView1.UseCompatibleStateImageBehavior = false;
-            listView1.View = View.Details;
-            // 
             // groupBox5
             // 
-            groupBox5.Controls.Add(listView2);
+            groupBox5.Controls.Add(dataGridView1);
             groupBox5.Location = new Point(285, 244);
             groupBox5.Name = "groupBox5";
-            groupBox5.Size = new Size(678, 298);
+            groupBox5.Size = new Size(714, 298);
             groupBox5.TabIndex = 5;
             groupBox5.TabStop = false;
             groupBox5.Text = "Telemetry History";
             // 
-            // listView2
+            // dataGridView1
             // 
-            listView2.Columns.AddRange(new ColumnHeader[] { columnHeader, columnHeader1, columnHeader2, columnHeader3, columnHeader4, columnHeader5, columnHeader6 });
-            listView2.Dock = DockStyle.Fill;
-            listView2.FullRowSelect = true;
-            listView2.GridLines = true;
-            listView2.Items.AddRange(new ListViewItem[] { listViewItem1, listViewItem2 });
-            listView2.Location = new Point(3, 19);
-            listView2.Name = "listView2";
-            listView2.Size = new Size(672, 276);
-            listView2.TabIndex = 0;
-            listView2.UseCompatibleStateImageBehavior = false;
-            listView2.View = View.Details;
-            listView2.SelectedIndexChanged += listView2_SelectedIndexChanged;
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Altitude, Speed, Pitch, Vertical_Speed, Column4, Column5, Warning_Code });
+            dataGridView1.Location = new Point(6, 22);
+            dataGridView1.Name = "dataGridView1";
+            dataGridView1.Size = new Size(708, 270);
+            dataGridView1.TabIndex = 6;
             // 
-            // columnHeader
+            // Altitude
             // 
-            columnHeader.Text = "Altitude";
+            Altitude.HeaderText = "Altitude";
+            Altitude.Name = "Altitude";
             // 
-            // columnHeader1
+            // Speed
             // 
-            columnHeader1.Text = "Air Speed";
-            columnHeader1.Width = 70;
+            Speed.HeaderText = "Speed";
+            Speed.Name = "Speed";
             // 
-            // columnHeader2
+            // Pitch
             // 
-            columnHeader2.Text = "Pitch Angle";
-            columnHeader2.Width = 100;
+            Pitch.HeaderText = "Pitch";
+            Pitch.Name = "Pitch";
             // 
-            // columnHeader3
+            // Vertical_Speed
             // 
-            columnHeader3.Text = "Verrical Speed";
-            columnHeader3.Width = 100;
+            Vertical_Speed.HeaderText = "Vertical_Speed";
+            Vertical_Speed.Name = "Vertical_Speed";
             // 
-            // columnHeader4
+            // Column4
             // 
-            columnHeader4.Text = "Throttle";
+            Column4.HeaderText = "Throttle";
+            Column4.Name = "Column4";
             // 
-            // columnHeader5
+            // Column5
             // 
-            columnHeader5.Text = "Elevator Pitch";
-            columnHeader5.Width = 100;
+            Column5.HeaderText = "Elevator Pitch";
+            Column5.Name = "Column5";
             // 
-            // columnHeader6
+            // Warning_Code
             // 
-            columnHeader6.Text = "Warning Code";
-            columnHeader6.Width = 100;
+            Warning_Code.HeaderText = "Warning Code";
+            Warning_Code.Name = "Warning_Code";
             // 
             // Form1
             // 
@@ -477,8 +458,8 @@
             ((System.ComponentModel.ISupportInitialize)Throttle).EndInit();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
-            groupBox4.ResumeLayout(false);
             groupBox5.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
         }
 
@@ -516,14 +497,13 @@
         private TextBox textBox1;
         private Label label14;
         private Label Connect_Statu;
-        private ListView listView1;
-        private ListView listView2;
-        private ColumnHeader columnHeader;
-        private ColumnHeader columnHeader1;
-        private ColumnHeader columnHeader2;
-        private ColumnHeader columnHeader3;
-        private ColumnHeader columnHeader4;
-        private ColumnHeader columnHeader5;
-        private ColumnHeader columnHeader6;
+        private DataGridView dataGridView1;
+        private DataGridViewTextBoxColumn Altitude;
+        private DataGridViewTextBoxColumn Speed;
+        private DataGridViewTextBoxColumn Pitch;
+        private DataGridViewTextBoxColumn Vertical_Speed;
+        private DataGridViewTextBoxColumn Column4;
+        private DataGridViewTextBoxColumn Column5;
+        private DataGridViewTextBoxColumn Warning_Code;
     }
 }

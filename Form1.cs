@@ -1,4 +1,5 @@
 using Messaging;
+using Microsoft.VisualBasic;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -18,10 +19,12 @@ namespace Air_Traffic
         {
             InitializeComponent();
             conection(false);
+
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            
 
         }
 
@@ -76,6 +79,7 @@ namespace Air_Traffic
                 found = false;
                 Connect.Cursor = Cursors.No;
                 Connect.Enabled = false;
+                Disconnect.Enabled = true;
 
 
             }
@@ -102,10 +106,25 @@ namespace Air_Traffic
             connect.Send(json);
         }
 
-        private void listView2_SelectedIndexChanged(object sender, EventArgs e)
+        private void take_data()
         {
+            // double altitude = Altitude.Value;
+            // double airSpeed = Air_Speed.Value;
+            // double verticalSpeed = Vertical_Speed.Value;
+            // double pitchAngle = Pitch_Angle.Value;
+            string warning = groupBox4.Text;
 
+
+
+
+            TelemetryUpdate telemetry = JsonSerializer.Deserialize<TelemetryUpdate>(warning);
+            throw new JsonException("Expected a JSON object.");
+            connect.Read();
         }
+
+     
+
+  
     }
 
     public class Connections
@@ -138,8 +157,6 @@ namespace Air_Traffic
              stream.Write(data, 0, data.Length);
         }
 
-       
-
         public string Read()
         {
             byte[] buffer = new byte[256];
@@ -153,6 +170,7 @@ namespace Air_Traffic
   
     [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
     [JsonSerializable(typeof(ControlsUpdate))]
+    [JsonSerializable(typeof(TelemetryUpdate))]
     internal partial class AppJsonContext : JsonSerializerContext { }
 }
 
@@ -171,6 +189,21 @@ namespace Messaging
 
     public class TelemetryUpdate
     {
-       
+        // public double Altitude { get; set; } = 0;
+        // public double Air_Speed { get; set; } = 0;
+        //public double Vertical_Speed { get; set; } = 0;
+        // public double Pitch_Angle { get; set; } = 0;
+        public string Warning { get; set; } = "";
+
+
+        //double newAltitude, double newAirSpeed, double newVerticalSpeed, double newPitchAngle,
+        public TelemetryUpdate( string newWarning)
+        {
+            // Altitude = newAltitude;
+            // Air_Speed = newAirSpeed;
+            //  Vertical_Speed = newVerticalSpeed;
+            //  Pitch_Angle = newPitchAngle;
+            Warning = newWarning;
+        }
     }
 }
