@@ -38,6 +38,7 @@
             label2 = new Label();
             label1 = new Label();
             groupBox2 = new GroupBox();
+            label15 = new Label();
             label7 = new Label();
             label6 = new Label();
             Elevator_Pitch = new TrackBar();
@@ -74,6 +75,7 @@
             ((System.ComponentModel.ISupportInitialize)Elevator_Pitch).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Throttle).BeginInit();
             groupBox3.SuspendLayout();
+            groupBox4.SuspendLayout();
             groupBox5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -178,6 +180,15 @@
             groupBox2.TabIndex = 3;
             groupBox2.TabStop = false;
             groupBox2.Text = "Contorl Panels";
+            // 
+            // label15
+            // 
+            label15.AutoSize = true;
+            label15.Location = new Point(6, 113);
+            label15.Name = "label15";
+            label15.Size = new Size(44, 15);
+            label15.TabIndex = 0;
+            label15.Text = "label15";
             // 
             // label7
             // 
@@ -376,9 +387,10 @@
             // 
             // groupBox4
             // 
-            groupBox4.Location = new Point(527, 37);
+            groupBox4.Controls.Add(label15);
+            groupBox4.Location = new Point(498, 37);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(414, 201);
+            groupBox4.Size = new Size(501, 201);
             groupBox4.TabIndex = 5;
             groupBox4.TabStop = false;
             groupBox4.Text = "Warings";
@@ -458,6 +470,8 @@
             ((System.ComponentModel.ISupportInitialize)Throttle).EndInit();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
+            groupBox4.ResumeLayout(false);
+            groupBox4.PerformLayout();
             groupBox5.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
@@ -505,5 +519,6 @@
         private DataGridViewTextBoxColumn Column4;
         private DataGridViewTextBoxColumn Column5;
         private DataGridViewTextBoxColumn Warning_Code;
+        private Label label15;
     }
 }

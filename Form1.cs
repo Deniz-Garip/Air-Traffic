@@ -1,4 +1,4 @@
-using Messaging;
+﻿using Messaging;
 using Microsoft.VisualBasic;
 using System.Net;
 using System.Net.Sockets;
@@ -19,12 +19,12 @@ namespace Air_Traffic
         {
             InitializeComponent();
             conection(false);
-
+        
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            
+
 
         }
 
@@ -40,6 +40,8 @@ namespace Air_Traffic
 
                 connect.Connect(ip, PORT);
                 conection(true);
+                StartListening(); 
+
 
             }
             else
@@ -113,20 +115,27 @@ namespace Air_Traffic
             // double verticalSpeed = Vertical_Speed.Value;
             // double pitchAngle = Pitch_Angle.Value;
             string warning = groupBox4.Text;
-
-
-
-
-            TelemetryUpdate telemetry = JsonSerializer.Deserialize<TelemetryUpdate>(warning);
-            throw new JsonException("Expected a JSON object.");
-            connect.Read();
         }
 
-     
+        private void StartListening()
+        {
+            Thread listeningThread = new Thread(ShowMessage);
+            listeningThread.IsBackground = true;
+            listeningThread.Start();
+        }
 
-  
+        private void ShowMessage( )
+        {
+            while (true)
+            {
+                string text = connect.Listen();
+
+                label15.Text = text;
+            }
+           
+        }
+
     }
-
     public class Connections
     {
 
@@ -140,8 +149,10 @@ namespace Air_Traffic
             
                 client = new TcpClient(ip, port);
              stream = client.GetStream();
-            
-             
+        
+
+
+
         }
 
          public void  disconnect()
@@ -157,13 +168,19 @@ namespace Air_Traffic
              stream.Write(data, 0, data.Length);
         }
 
-        public string Read()
+        public  string Listen()
         {
-            byte[] buffer = new byte[256];
-            int num_bytes = stream.Read(buffer, 0, 256);
-            string response = Encoding.ASCII.GetString(buffer, 0, num_bytes);
-            return response;
+          
+            while (true)
+            {
+                byte[] buffer = new byte[256];
+                int num_bytes = stream.Read(buffer, 0, buffer.Length);
+               string response = Encoding.ASCII.GetString(buffer, 0, num_bytes);
 
+
+                return response;
+            }
+           
         }
     }
 
