@@ -14,6 +14,7 @@ namespace Air_Traffic
     {
         private Connections connect = new Connections();
 
+
         bool found = true;
         public Form1()
         {
@@ -28,9 +29,8 @@ namespace Air_Traffic
 
         }
 
-        private void Connect_Click(object sender, EventArgs e)
+        private async void Connect_Click(object sender, EventArgs e)   // ← async eklendi
         {
-
             Button button = (Button)sender;
 
             if (found)
@@ -38,20 +38,28 @@ namespace Air_Traffic
                 int PORT = int.Parse(Port.Text);
                 string ip = IP_Address.Text;
 
-                connect.Connect(ip, PORT);
-                conection(true);
-                StartListening(); 
+                button.Enabled = false;   // bağlanırken tekrar basılmasın
 
-
+                try
+                {
+                    await Task.Run(() => connect.Connect(ip, PORT));   // ← arka planda bağlan
+                    conection(true);
+                    StartListening();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Could not connect: " + ex.Message);
+                }
+                finally
+                {
+                    button.Enabled = true;
+                }
             }
             else
             {
                 connect.disconnect();
                 conection(false);
-
             }
-
-
         }
 
         private void Throttle_Scroll(object sender, EventArgs e)
@@ -79,7 +87,6 @@ namespace Air_Traffic
             {
                 Connect_Statu.Text = "Connected";
                 found = false;
-                Connect.Cursor = Cursors.No;
                 Connect.Enabled = false;
                 Disconnect.Enabled = true;
 
@@ -92,7 +99,6 @@ namespace Air_Traffic
                 IP_Address.Clear();
                 Port.Clear();
                 Connect.Enabled = true;
-                Disconnect.Cursor = Cursors.No;
                 Disconnect.Enabled = false;
             }
         }
@@ -108,30 +114,39 @@ namespace Air_Traffic
             connect.Send(json);
         }
 
-        private void take_data()
+           private void StartListening()
+           {
+               Thread listeningThread = new Thread(ListenLoop);
+               listeningThread.IsBackground = true;
+               listeningThread.Start();
+           }
+
+        private void ListenLoop()
         {
-            // double altitude = Altitude.Value;
-            // double airSpeed = Air_Speed.Value;
-            // double verticalSpeed = Vertical_Speed.Value;
-            // double pitchAngle = Pitch_Angle.Value;
-            string warning = groupBox4.Text;
+           
+                while (true)
+                {
+                    string response = connect.Listen();   
+                        
+
+                Messaging.TelemetryUpdate? telemetryUpdate =
+                JsonSerializer.Deserialize(response, AppJsonContext.Default.TelemetryUpdate);
+                ShowMessage(telemetryUpdate);
+                }
+            
+           
         }
-
-        private void StartListening()
+        private void ShowMessage(Messaging.TelemetryUpdate data) 
         {
-            Thread listeningThread = new Thread(ShowMessage);
-            listeningThread.IsBackground = true;
-            listeningThread.Start();
-        }
-
-        private void ShowMessage( )
-        {
-            while (true)
-            {
-                string text = connect.Listen();
-
-                label15.Text = text;
-            }
+          
+                if (InvokeRequired)                    
+                {
+                    Invoke(() => ShowMessage(data));  
+                    return;                            
+                }
+           
+           
+                label15.Text = $"Altitude: {data.Altitude:F0} ft";  
            
         }
 
@@ -142,17 +157,11 @@ namespace Air_Traffic
 
         private TcpClient client;
         private NetworkStream stream;
-
-
         public void Connect(string ip, int port)
         {
             
                 client = new TcpClient(ip, port);
              stream = client.GetStream();
-        
-
-
-
         }
 
          public void  disconnect()
@@ -163,7 +172,10 @@ namespace Air_Traffic
 
         public void Send(string message)
         {
-         
+            if (stream == null)
+            {
+                return;   
+            }
             byte[] data = Encoding.ASCII.GetBytes(message);
              stream.Write(data, 0, data.Length);
         }
@@ -176,8 +188,6 @@ namespace Air_Traffic
                 byte[] buffer = new byte[256];
                 int num_bytes = stream.Read(buffer, 0, buffer.Length);
                string response = Encoding.ASCII.GetString(buffer, 0, num_bytes);
-
-
                 return response;
             }
            
@@ -185,10 +195,12 @@ namespace Air_Traffic
     }
 
   
-    [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
+    [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)] // I will check this line code
     [JsonSerializable(typeof(ControlsUpdate))]
     [JsonSerializable(typeof(TelemetryUpdate))]
     internal partial class AppJsonContext : JsonSerializerContext { }
+
+
 }
 
 namespace Messaging
@@ -206,21 +218,24 @@ namespace Messaging
 
     public class TelemetryUpdate
     {
-        // public double Altitude { get; set; } = 0;
-        // public double Air_Speed { get; set; } = 0;
-        //public double Vertical_Speed { get; set; } = 0;
-        // public double Pitch_Angle { get; set; } = 0;
-        public string Warning { get; set; } = "";
+         public double Altitude { get; set; } = 0;
+         public double Speed  { get; set; } = 0;
+        public double VerticalSpeed { get; set; } = 0;
+         public double Pitch { get; set; } = 0;
+        public int WarningCode { get; set; } = 0;
+        public double Throttle { get; set; } = 0;
 
+        public double ElevatorPitch { get; set; } = 0;
 
-        //double newAltitude, double newAirSpeed, double newVerticalSpeed, double newPitchAngle,
-        public TelemetryUpdate( string newWarning)
+        public TelemetryUpdate(double altitude, double speed, double verticalSpeed, double pitch,int warningCode, double throttle, double elevatorPitch)
         {
-            // Altitude = newAltitude;
-            // Air_Speed = newAirSpeed;
-            //  Vertical_Speed = newVerticalSpeed;
-            //  Pitch_Angle = newPitchAngle;
-            Warning = newWarning;
+            Altitude = altitude;
+            Speed = speed;
+            VerticalSpeed = verticalSpeed;
+            Pitch = pitch;
+            WarningCode = warningCode;
+            Throttle = throttle;
+            ElevatorPitch = elevatorPitch;
         }
     }
 }
