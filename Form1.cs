@@ -29,7 +29,7 @@ namespace Air_Traffic
 
         }
 
-        private async void Connect_Click(object sender, EventArgs e)   // ← async eklendi
+        private async void Connect_Click(object sender, EventArgs e)  
         {
             Button button = (Button)sender;
 
@@ -38,7 +38,7 @@ namespace Air_Traffic
                 int PORT = int.Parse(Port.Text);
                 string ip = IP_Address.Text;
 
-                button.Enabled = false;   // bağlanırken tekrar basılmasın
+                button.Enabled = false;   
 
                 try
                 {
@@ -69,13 +69,13 @@ namespace Air_Traffic
             if (trackBar == Throttle)
             {
                 double number = Throttle.Value;
-                label6.Text = number + "%";
+                Throttle_Value.Text = number + "%";
             }
             else if (trackBar == Elevator_Pitch)
             {
 
                 double num = Elevator_Pitch.Value;
-                label7.Text = num + "%";
+                Elevator_Pitch_Value.Text = num + "%";
             }
 
             SendControls();
@@ -139,15 +139,33 @@ namespace Air_Traffic
         private void ShowMessage(Messaging.TelemetryUpdate data) 
         {
           
-                if (InvokeRequired)                    
+                if (InvokeRequired)    // I will check.                
                 {
                     Invoke(() => ShowMessage(data));  
                     return;                            
                 }
            
            
-                label15.Text = $"Altitude: {data.Altitude:F0} ft";  
-           
+            Altitude_textBox.Text = data.Altitude.ToString();
+            Speed_textBox.Text = data.Speed.ToString();
+            Vertical_textBox.Text = data.VerticalSpeed.ToString();
+            Pitch_textBox.Text = data.Pitch.ToString();
+            Waring_Code_textBox.Text = data.WarningCode.ToString();
+            Throttle_textBox.Text = data.Throttle.ToString();
+            Elevator_Pitch_textBox.Text = data.ElevatorPitch.ToString();
+
+
+            var index = Data_Tabel.Rows.Add();         
+            DataGridViewRow row = Data_Tabel.Rows[index];
+
+            Data_Tabel.Rows[index].Cells["Altitude"].Value = data.Altitude;
+            Data_Tabel.Rows[index].Cells["Speed"].Value = data.Speed;
+            Data_Tabel.Rows[index].Cells["Vertical_Speed"].Value = data.VerticalSpeed;
+            Data_Tabel.Rows[index].Cells["Pitch"].Value = data.Pitch;
+            Data_Tabel.Rows[index].Cells["Warning_Code"].Value = data.WarningCode;
+            Data_Tabel.Rows[index].Cells["Column4"].Value = data.Throttle;
+            Data_Tabel.Rows[index].Cells["Column5"].Value = data.ElevatorPitch;
+
         }
 
     }
@@ -194,8 +212,7 @@ namespace Air_Traffic
         }
     }
 
-  
-    [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)] // I will check this line code
+
     [JsonSerializable(typeof(ControlsUpdate))]
     [JsonSerializable(typeof(TelemetryUpdate))]
     internal partial class AppJsonContext : JsonSerializerContext { }

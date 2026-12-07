@@ -32,37 +32,36 @@
             Connect_Statu = new Label();
             Disconnect = new Button();
             Connect = new Button();
-            label3 = new Label();
+            Connetion_Status = new Label();
             Port = new TextBox();
             IP_Address = new TextBox();
-            label2 = new Label();
-            label1 = new Label();
+            lblPort = new Label();
+            lblIP_Address = new Label();
             groupBox2 = new GroupBox();
-            label15 = new Label();
             label7 = new Label();
-            label6 = new Label();
+            Throttle_Value = new Label();
             Elevator_Pitch = new TrackBar();
-            label5 = new Label();
+            Elevator_Pitch_Value = new Label();
             label4 = new Label();
             Throttle = new TrackBar();
             groupBox3 = new GroupBox();
-            textBox7 = new TextBox();
-            textBox6 = new TextBox();
-            textBox5 = new TextBox();
-            textBox4 = new TextBox();
-            textBox3 = new TextBox();
-            textBox2 = new TextBox();
-            textBox1 = new TextBox();
-            label14 = new Label();
-            label13 = new Label();
-            label12 = new Label();
-            label11 = new Label();
-            label10 = new Label();
-            label9 = new Label();
-            label8 = new Label();
+            Waring_Code_textBox = new TextBox();
+            Elevator_Pitch_textBox = new TextBox();
+            Throttle_textBox = new TextBox();
+            Vertical_textBox = new TextBox();
+            Pitch_textBox = new TextBox();
+            Speed_textBox = new TextBox();
+            Altitude_textBox = new TextBox();
+            lblWarning_Code = new Label();
+            lblElecator_Pitch = new Label();
+            lblThrottle = new Label();
+            lblVetical_Speed = new Label();
+            lblPitch = new Label();
+            lblSpeed = new Label();
+            lblAltitude = new Label();
             groupBox4 = new GroupBox();
             groupBox5 = new GroupBox();
-            dataGridView1 = new DataGridView();
+            Data_Tabel = new DataGridView();
             Altitude = new DataGridViewTextBoxColumn();
             Speed = new DataGridViewTextBoxColumn();
             Pitch = new DataGridViewTextBoxColumn();
@@ -75,9 +74,8 @@
             ((System.ComponentModel.ISupportInitialize)Elevator_Pitch).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Throttle).BeginInit();
             groupBox3.SuspendLayout();
-            groupBox4.SuspendLayout();
             groupBox5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)Data_Tabel).BeginInit();
             SuspendLayout();
             // 
             // groupBox1
@@ -85,11 +83,11 @@
             groupBox1.Controls.Add(Connect_Statu);
             groupBox1.Controls.Add(Disconnect);
             groupBox1.Controls.Add(Connect);
-            groupBox1.Controls.Add(label3);
+            groupBox1.Controls.Add(Connetion_Status);
             groupBox1.Controls.Add(Port);
             groupBox1.Controls.Add(IP_Address);
-            groupBox1.Controls.Add(label2);
-            groupBox1.Controls.Add(label1);
+            groupBox1.Controls.Add(lblPort);
+            groupBox1.Controls.Add(lblIP_Address);
             groupBox1.Location = new Point(13, 12);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(222, 198);
@@ -125,14 +123,14 @@
             Connect.UseVisualStyleBackColor = true;
             Connect.Click += Connect_Click;
             // 
-            // label3
+            // Connetion_Status
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(21, 112);
-            label3.Name = "label3";
-            label3.Size = new Size(98, 15);
-            label3.TabIndex = 6;
-            label3.Text = "Connetion Status";
+            Connetion_Status.AutoSize = true;
+            Connetion_Status.Location = new Point(21, 112);
+            Connetion_Status.Name = "Connetion_Status";
+            Connetion_Status.Size = new Size(98, 15);
+            Connetion_Status.TabIndex = 6;
+            Connetion_Status.Text = "Connetion Status";
             // 
             // Port
             // 
@@ -148,30 +146,30 @@
             IP_Address.Size = new Size(100, 23);
             IP_Address.TabIndex = 7;
             // 
-            // label2
+            // lblPort
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(21, 67);
-            label2.Name = "label2";
-            label2.Size = new Size(29, 15);
-            label2.TabIndex = 8;
-            label2.Text = "Port";
+            lblPort.AutoSize = true;
+            lblPort.Location = new Point(21, 67);
+            lblPort.Name = "lblPort";
+            lblPort.Size = new Size(29, 15);
+            lblPort.TabIndex = 8;
+            lblPort.Text = "Port";
             // 
-            // label1
+            // lblIP_Address
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(21, 31);
-            label1.Name = "label1";
-            label1.Size = new Size(62, 15);
-            label1.TabIndex = 5;
-            label1.Text = "IP Address";
+            lblIP_Address.AutoSize = true;
+            lblIP_Address.Location = new Point(21, 31);
+            lblIP_Address.Name = "lblIP_Address";
+            lblIP_Address.Size = new Size(62, 15);
+            lblIP_Address.TabIndex = 5;
+            lblIP_Address.Text = "IP Address";
             // 
             // groupBox2
             // 
             groupBox2.Controls.Add(label7);
-            groupBox2.Controls.Add(label6);
+            groupBox2.Controls.Add(Throttle_Value);
             groupBox2.Controls.Add(Elevator_Pitch);
-            groupBox2.Controls.Add(label5);
+            groupBox2.Controls.Add(Elevator_Pitch_Value);
             groupBox2.Controls.Add(label4);
             groupBox2.Controls.Add(Throttle);
             groupBox2.Location = new Point(13, 216);
@@ -180,15 +178,6 @@
             groupBox2.TabIndex = 3;
             groupBox2.TabStop = false;
             groupBox2.Text = "Contorl Panels";
-            // 
-            // label15
-            // 
-            label15.AutoSize = true;
-            label15.Location = new Point(6, 113);
-            label15.Name = "label15";
-            label15.Size = new Size(44, 15);
-            label15.TabIndex = 0;
-            label15.Text = "label15";
             // 
             // label7
             // 
@@ -199,14 +188,14 @@
             label7.TabIndex = 9;
             label7.Text = "0";
             // 
-            // label6
+            // Throttle_Value
             // 
-            label6.AutoSize = true;
-            label6.Location = new Point(6, 143);
-            label6.Name = "label6";
-            label6.Size = new Size(13, 15);
-            label6.TabIndex = 8;
-            label6.Text = "0";
+            Throttle_Value.AutoSize = true;
+            Throttle_Value.Location = new Point(6, 143);
+            Throttle_Value.Name = "Throttle_Value";
+            Throttle_Value.Size = new Size(13, 15);
+            Throttle_Value.TabIndex = 8;
+            Throttle_Value.Text = "0";
             // 
             // Elevator_Pitch
             // 
@@ -220,14 +209,14 @@
             Elevator_Pitch.TickStyle = TickStyle.Both;
             Elevator_Pitch.Scroll += Throttle_Scroll;
             // 
-            // label5
+            // Elevator_Pitch_Value
             // 
-            label5.AutoSize = true;
-            label5.Location = new Point(125, 28);
-            label5.Name = "label5";
-            label5.Size = new Size(79, 15);
-            label5.TabIndex = 6;
-            label5.Text = "Elevator Pitch";
+            Elevator_Pitch_Value.AutoSize = true;
+            Elevator_Pitch_Value.Location = new Point(125, 28);
+            Elevator_Pitch_Value.Name = "Elevator_Pitch_Value";
+            Elevator_Pitch_Value.Size = new Size(79, 15);
+            Elevator_Pitch_Value.TabIndex = 6;
+            Elevator_Pitch_Value.Text = "Elevator Pitch";
             // 
             // label4
             // 
@@ -252,152 +241,151 @@
             // 
             // groupBox3
             // 
-            groupBox3.Controls.Add(textBox7);
-            groupBox3.Controls.Add(textBox6);
-            groupBox3.Controls.Add(textBox5);
-            groupBox3.Controls.Add(textBox4);
-            groupBox3.Controls.Add(textBox3);
-            groupBox3.Controls.Add(textBox2);
-            groupBox3.Controls.Add(textBox1);
-            groupBox3.Controls.Add(label14);
-            groupBox3.Controls.Add(label13);
-            groupBox3.Controls.Add(label12);
-            groupBox3.Controls.Add(label11);
-            groupBox3.Controls.Add(label10);
-            groupBox3.Controls.Add(label9);
-            groupBox3.Controls.Add(label8);
+            groupBox3.Controls.Add(Waring_Code_textBox);
+            groupBox3.Controls.Add(Elevator_Pitch_textBox);
+            groupBox3.Controls.Add(Throttle_textBox);
+            groupBox3.Controls.Add(Vertical_textBox);
+            groupBox3.Controls.Add(Pitch_textBox);
+            groupBox3.Controls.Add(Speed_textBox);
+            groupBox3.Controls.Add(Altitude_textBox);
+            groupBox3.Controls.Add(lblWarning_Code);
+            groupBox3.Controls.Add(lblElecator_Pitch);
+            groupBox3.Controls.Add(lblThrottle);
+            groupBox3.Controls.Add(lblVetical_Speed);
+            groupBox3.Controls.Add(lblPitch);
+            groupBox3.Controls.Add(lblSpeed);
+            groupBox3.Controls.Add(lblAltitude);
             groupBox3.Location = new Point(270, 12);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(222, 226);
+            groupBox3.Size = new Size(293, 226);
             groupBox3.TabIndex = 4;
             groupBox3.TabStop = false;
             groupBox3.Text = "Current Telemetry Data";
             // 
-            // textBox7
+            // Waring_Code_textBox
             // 
-            textBox7.Location = new Point(102, 194);
-            textBox7.Name = "textBox7";
-            textBox7.Size = new Size(100, 23);
-            textBox7.TabIndex = 18;
+            Waring_Code_textBox.Location = new Point(102, 194);
+            Waring_Code_textBox.Name = "Waring_Code_textBox";
+            Waring_Code_textBox.Size = new Size(147, 23);
+            Waring_Code_textBox.TabIndex = 18;
             // 
-            // textBox6
+            // Elevator_Pitch_textBox
             // 
-            textBox6.Location = new Point(102, 167);
-            textBox6.Name = "textBox6";
-            textBox6.Size = new Size(100, 23);
-            textBox6.TabIndex = 17;
+            Elevator_Pitch_textBox.Location = new Point(102, 167);
+            Elevator_Pitch_textBox.Name = "Elevator_Pitch_textBox";
+            Elevator_Pitch_textBox.Size = new Size(147, 23);
+            Elevator_Pitch_textBox.TabIndex = 17;
             // 
-            // textBox5
+            // Throttle_textBox
             // 
-            textBox5.Location = new Point(102, 138);
-            textBox5.Name = "textBox5";
-            textBox5.Size = new Size(100, 23);
-            textBox5.TabIndex = 16;
+            Throttle_textBox.Location = new Point(102, 138);
+            Throttle_textBox.Name = "Throttle_textBox";
+            Throttle_textBox.Size = new Size(147, 23);
+            Throttle_textBox.TabIndex = 16;
             // 
-            // textBox4
+            // Vertical_textBox
             // 
-            textBox4.Location = new Point(102, 110);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(100, 23);
-            textBox4.TabIndex = 15;
+            Vertical_textBox.Location = new Point(102, 110);
+            Vertical_textBox.Name = "Vertical_textBox";
+            Vertical_textBox.Size = new Size(147, 23);
+            Vertical_textBox.TabIndex = 15;
             // 
-            // textBox3
+            // Pitch_textBox
             // 
-            textBox3.Location = new Point(102, 81);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(100, 23);
-            textBox3.TabIndex = 14;
+            Pitch_textBox.Location = new Point(102, 81);
+            Pitch_textBox.Name = "Pitch_textBox";
+            Pitch_textBox.Size = new Size(147, 23);
+            Pitch_textBox.TabIndex = 14;
             // 
-            // textBox2
+            // Speed_textBox
             // 
-            textBox2.Location = new Point(102, 50);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(100, 23);
-            textBox2.TabIndex = 13;
+            Speed_textBox.Location = new Point(102, 50);
+            Speed_textBox.Name = "Speed_textBox";
+            Speed_textBox.Size = new Size(147, 23);
+            Speed_textBox.TabIndex = 13;
             // 
-            // textBox1
+            // Altitude_textBox
             // 
-            textBox1.Location = new Point(102, 23);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(100, 23);
-            textBox1.TabIndex = 12;
+            Altitude_textBox.Location = new Point(102, 23);
+            Altitude_textBox.Name = "Altitude_textBox";
+            Altitude_textBox.Size = new Size(147, 23);
+            Altitude_textBox.TabIndex = 12;
             // 
-            // label14
+            // lblWarning_Code
             // 
-            label14.AutoSize = true;
-            label14.Location = new Point(15, 197);
-            label14.Name = "label14";
-            label14.Size = new Size(83, 15);
-            label14.TabIndex = 6;
-            label14.Text = "Warning Code";
+            lblWarning_Code.AutoSize = true;
+            lblWarning_Code.Location = new Point(15, 197);
+            lblWarning_Code.Name = "lblWarning_Code";
+            lblWarning_Code.Size = new Size(86, 15);
+            lblWarning_Code.TabIndex = 6;
+            lblWarning_Code.Text = "Warning Code:";
             // 
-            // label13
+            // lblElecator_Pitch
             // 
-            label13.AutoSize = true;
-            label13.Location = new Point(17, 166);
-            label13.Name = "label13";
-            label13.Size = new Size(79, 15);
-            label13.TabIndex = 5;
-            label13.Text = "Elevator Pitch";
+            lblElecator_Pitch.AutoSize = true;
+            lblElecator_Pitch.Location = new Point(17, 166);
+            lblElecator_Pitch.Name = "lblElecator_Pitch";
+            lblElecator_Pitch.Size = new Size(82, 15);
+            lblElecator_Pitch.TabIndex = 5;
+            lblElecator_Pitch.Text = "Elevator Pitch:";
             // 
-            // label12
+            // lblThrottle
             // 
-            label12.AutoSize = true;
-            label12.Location = new Point(17, 138);
-            label12.Name = "label12";
-            label12.Size = new Size(49, 15);
-            label12.TabIndex = 4;
-            label12.Text = "Throttle";
+            lblThrottle.AutoSize = true;
+            lblThrottle.Location = new Point(17, 138);
+            lblThrottle.Name = "lblThrottle";
+            lblThrottle.Size = new Size(52, 15);
+            lblThrottle.TabIndex = 4;
+            lblThrottle.Text = "Throttle:";
             // 
-            // label11
+            // lblVetical_Speed
             // 
-            label11.AutoSize = true;
-            label11.Location = new Point(17, 110);
-            label11.Name = "label11";
-            label11.Size = new Size(80, 15);
-            label11.TabIndex = 3;
-            label11.Text = "Verrical Speed";
+            lblVetical_Speed.AutoSize = true;
+            lblVetical_Speed.Location = new Point(17, 110);
+            lblVetical_Speed.Name = "lblVetical_Speed";
+            lblVetical_Speed.Size = new Size(83, 15);
+            lblVetical_Speed.TabIndex = 3;
+            lblVetical_Speed.Text = "Vertical Speed:";
             // 
-            // label10
+            // lblPitch
             // 
-            label10.AutoSize = true;
-            label10.Location = new Point(17, 81);
-            label10.Name = "label10";
-            label10.Size = new Size(34, 15);
-            label10.TabIndex = 2;
-            label10.Text = "Pitch";
+            lblPitch.AutoSize = true;
+            lblPitch.Location = new Point(17, 81);
+            lblPitch.Name = "lblPitch";
+            lblPitch.Size = new Size(37, 15);
+            lblPitch.TabIndex = 2;
+            lblPitch.Text = "Pitch:";
             // 
-            // label9
+            // lblSpeed
             // 
-            label9.AutoSize = true;
-            label9.Location = new Point(17, 53);
-            label9.Name = "label9";
-            label9.Size = new Size(39, 15);
-            label9.TabIndex = 1;
-            label9.Text = "Speed";
+            lblSpeed.AutoSize = true;
+            lblSpeed.Location = new Point(17, 53);
+            lblSpeed.Name = "lblSpeed";
+            lblSpeed.Size = new Size(42, 15);
+            lblSpeed.TabIndex = 1;
+            lblSpeed.Text = "Speed:";
             // 
-            // label8
+            // lblAltitude
             // 
-            label8.AutoSize = true;
-            label8.Location = new Point(17, 25);
-            label8.Name = "label8";
-            label8.Size = new Size(49, 15);
-            label8.TabIndex = 0;
-            label8.Text = "Altitude";
+            lblAltitude.AutoSize = true;
+            lblAltitude.Location = new Point(17, 25);
+            lblAltitude.Name = "lblAltitude";
+            lblAltitude.Size = new Size(52, 15);
+            lblAltitude.TabIndex = 0;
+            lblAltitude.Text = "Altitude:";
             // 
             // groupBox4
             // 
-            groupBox4.Controls.Add(label15);
-            groupBox4.Location = new Point(498, 37);
+            groupBox4.Location = new Point(596, 37);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(501, 201);
+            groupBox4.Size = new Size(403, 201);
             groupBox4.TabIndex = 5;
             groupBox4.TabStop = false;
             groupBox4.Text = "Warings";
             // 
             // groupBox5
             // 
-            groupBox5.Controls.Add(dataGridView1);
+            groupBox5.Controls.Add(Data_Tabel);
             groupBox5.Location = new Point(285, 244);
             groupBox5.Name = "groupBox5";
             groupBox5.Size = new Size(714, 298);
@@ -405,14 +393,14 @@
             groupBox5.TabStop = false;
             groupBox5.Text = "Telemetry History";
             // 
-            // dataGridView1
+            // Data_Tabel
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Altitude, Speed, Pitch, Vertical_Speed, Column4, Column5, Warning_Code });
-            dataGridView1.Location = new Point(6, 22);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(708, 270);
-            dataGridView1.TabIndex = 6;
+            Data_Tabel.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            Data_Tabel.Columns.AddRange(new DataGridViewColumn[] { Altitude, Speed, Pitch, Vertical_Speed, Column4, Column5, Warning_Code });
+            Data_Tabel.Location = new Point(0, 22);
+            Data_Tabel.Name = "Data_Tabel";
+            Data_Tabel.Size = new Size(708, 270);
+            Data_Tabel.TabIndex = 6;
             // 
             // Altitude
             // 
@@ -470,10 +458,8 @@
             ((System.ComponentModel.ISupportInitialize)Throttle).EndInit();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
-            groupBox4.ResumeLayout(false);
-            groupBox4.PerformLayout();
             groupBox5.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)Data_Tabel).EndInit();
             ResumeLayout(false);
         }
 
@@ -481,37 +467,37 @@
         private GroupBox groupBox1;
         private Button Disconnect;
         private Button Connect;
-        private Label label3;
+        private Label Connetion_Status;
         private TextBox Port;
         private TextBox IP_Address;
-        private Label label2;
-        private Label label1;
+        private Label lblPort;
+        private Label lblIP_Address;
         private GroupBox groupBox2;
         private TrackBar Throttle;
-        private Label label5;
+        private Label Elevator_Pitch_Value;
         private Label label4;
         private TrackBar Elevator_Pitch;
         private Label label7;
-        private Label label6;
+        private Label Throttle_Value;
         private GroupBox groupBox3;
         private GroupBox groupBox4;
         private GroupBox groupBox5;
-        private Label label13;
-        private Label label12;
-        private Label label11;
-        private Label label10;
-        private Label label9;
-        private Label label8;
-        private TextBox textBox7;
-        private TextBox textBox6;
-        private TextBox textBox5;
-        private TextBox textBox4;
-        private TextBox textBox3;
-        private TextBox textBox2;
-        private TextBox textBox1;
-        private Label label14;
+        private Label lblElecator_Pitch;
+        private Label lblThrottle;
+        private Label lblVetical_Speed;
+        private Label lblPitch;
+        private Label lblSpeed;
+        private Label lblAltitude;
+        private TextBox Waring_Code_textBox;
+        private TextBox Elevator_Pitch_textBox;
+        private TextBox Throttle_textBox;
+        private TextBox Vertical_textBox;
+        private TextBox Pitch_textBox;
+        private TextBox Speed_textBox;
+        private TextBox Altitude_textBox;
+        private Label lblWarning_Code;
         private Label Connect_Statu;
-        private DataGridView dataGridView1;
+        private DataGridView Data_Tabel;
         private DataGridViewTextBoxColumn Altitude;
         private DataGridViewTextBoxColumn Speed;
         private DataGridViewTextBoxColumn Pitch;
@@ -519,6 +505,5 @@
         private DataGridViewTextBoxColumn Column4;
         private DataGridViewTextBoxColumn Column5;
         private DataGridViewTextBoxColumn Warning_Code;
-        private Label label15;
     }
 }
