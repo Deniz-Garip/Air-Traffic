@@ -1,5 +1,6 @@
 ﻿using Messaging;
 using Microsoft.VisualBasic;
+using System.ComponentModel;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -15,12 +16,13 @@ namespace Air_Traffic
         private Connections connect = new Connections();
 
 
-        bool found = true;
+        private bool found = true;
+        private bool connected = false;
         public Form1()
         {
             InitializeComponent();
-            conection(false);
-        
+            conection(connected);
+
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -29,34 +31,27 @@ namespace Air_Traffic
 
         }
 
-        private async void Connect_Click(object sender, EventArgs e)  
+        private void Connect_Click(object sender, EventArgs e)
         {
             Button button = (Button)sender;
 
-            if (found)
+            if (IP_Address.Text != "" && Port.Text != "")
             {
                 int PORT = int.Parse(Port.Text);
                 string ip = IP_Address.Text;
 
-                button.Enabled = false;   
+                bool x = false;
+                connect.Connect(ip, PORT, ref x);
+                conection(x);
+                connect.test();
+                StartListening();
 
-                try
-                {
-                    await Task.Run(() => connect.Connect(ip, PORT));   // ← arka planda bağlan
-                    conection(true);
-                    StartListening();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Could not connect: " + ex.Message);
-                }
-                finally
-                {
-                    button.Enabled = true;
-                }
             }
-            else
+
+            else if (!found)
+
             {
+
                 connect.disconnect();
                 conection(false);
             }
@@ -81,9 +76,10 @@ namespace Air_Traffic
             SendControls();
 
         }
-        private void conection(bool connect)
+        private void conection(bool connected)
         {
-            if (connect)
+
+            if (connected)
             {
                 Connect_Statu.Text = "Connected";
                 found = false;
@@ -114,38 +110,38 @@ namespace Air_Traffic
             connect.Send(json);
         }
 
-           private void StartListening()
-           {
-               Thread listeningThread = new Thread(ListenLoop);
-               listeningThread.IsBackground = true;
-               listeningThread.Start();
-           }
+        private void StartListening()
+        {
+            Thread listeningThread = new Thread(ListenLoop);
+            listeningThread.IsBackground = true;
+            listeningThread.Start();
+        }
 
         private void ListenLoop()
         {
-           
-                while (true)
-                {
-                    string response = connect.Listen();   
-                        
+
+            while (true)
+            {
+                string response = connect.Listen();
+                System.Diagnostics.Debug.WriteLine("RAW: " + response);
 
                 Messaging.TelemetryUpdate? telemetryUpdate =
                 JsonSerializer.Deserialize(response, AppJsonContext.Default.TelemetryUpdate);
                 ShowMessage(telemetryUpdate);
-                }
-            
-           
+            }
+
+
         }
-        private void ShowMessage(Messaging.TelemetryUpdate data) 
+        private void ShowMessage(Messaging.TelemetryUpdate data)
         {
-          
-                if (InvokeRequired)    // I will check.                
-                {
-                    Invoke(() => ShowMessage(data));  
-                    return;                            
-                }
-           
-           
+
+            if (InvokeRequired)
+            {
+                Invoke(() => ShowMessage(data));
+                return;
+            }
+
+
             Altitude_textBox.Text = data.Altitude.ToString();
             Speed_textBox.Text = data.Speed.ToString();
             Vertical_textBox.Text = data.VerticalSpeed.ToString();
@@ -155,19 +151,34 @@ namespace Air_Traffic
             Elevator_Pitch_textBox.Text = data.ElevatorPitch.ToString();
 
 
-            var index = Data_Tabel.Rows.Add();         
-            DataGridViewRow row = Data_Tabel.Rows[index];
+            DateTime now = DateTime.Now;
+            Data_Tabel.Rows.Insert(0);
+            Data_Tabel.Rows[0].Cells["Date"].Value = now;
+            Data_Tabel.Rows[0].Cells["Altitude"].Value = data.Altitude;
+            Data_Tabel.Rows[0].Cells["Speed"].Value = data.Speed;
+            Data_Tabel.Rows[0].Cells["Vertical_Speed"].Value = data.VerticalSpeed;
+            Data_Tabel.Rows[0].Cells["Pitch"].Value = data.Pitch;
+            Data_Tabel.Rows[0].Cells["Warning_Code"].Value = data.WarningCode;
+            Data_Tabel.Rows[0].Cells["Column4"].Value = data.Throttle;
+            Data_Tabel.Rows[0].Cells["Column5"].Value = data.ElevatorPitch;
 
-            Data_Tabel.Rows[index].Cells["Altitude"].Value = data.Altitude;
-            Data_Tabel.Rows[index].Cells["Speed"].Value = data.Speed;
-            Data_Tabel.Rows[index].Cells["Vertical_Speed"].Value = data.VerticalSpeed;
-            Data_Tabel.Rows[index].Cells["Pitch"].Value = data.Pitch;
-            Data_Tabel.Rows[index].Cells["Warning_Code"].Value = data.WarningCode;
-            Data_Tabel.Rows[index].Cells["Column4"].Value = data.Throttle;
-            Data_Tabel.Rows[index].Cells["Column5"].Value = data.ElevatorPitch;
+            if (data.WarningCode == 1)
+            {
+                lblWarning_Code.Text = "Low altitude: below 1000 ft. Climb above 1000 ft.";
+
+            }
+            else if (data.WarningCode == 2)
+            {
+                lblWarning_Code.Text = "Stall risk: pitch > 25° and speed < 200 knots. Increase throttle or lower the nose.";
+
+            }
 
         }
 
+        private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
+        }
     }
     public class Connections
     {
@@ -175,40 +186,56 @@ namespace Air_Traffic
 
         private TcpClient client;
         private NetworkStream stream;
-        public void Connect(string ip, int port)
+        public void Connect(string ip, int port, ref bool connected)
         {
-            
-                client = new TcpClient(ip, port);
-             stream = client.GetStream();
+
+            client = new TcpClient(ip, port);
+            stream = client.GetStream();
+            connected = true;
+
+
+
         }
 
-         public void  disconnect()
+        public void disconnect()
         {
-            
+
             client.Close();
         }
+        public void test()
+        {
+            if (client != null && client.Connected)
+            {
+                IPEndPoint IPEndPoint = (IPEndPoint)client.Client.RemoteEndPoint;
+                string ipAddress = IPEndPoint.Address.ToString();
+                int port = IPEndPoint.Port;
+
+                MessageBox.Show("Connected to " + ipAddress + ":" + port);
+            }
+        }
+
 
         public void Send(string message)
         {
             if (stream == null)
             {
-                return;   
+                return;
             }
             byte[] data = Encoding.ASCII.GetBytes(message);
-             stream.Write(data, 0, data.Length);
+            stream.Write(data, 0, data.Length);
         }
 
-        public  string Listen()
+        public string Listen()
         {
-          
+
             while (true)
             {
                 byte[] buffer = new byte[256];
                 int num_bytes = stream.Read(buffer, 0, buffer.Length);
-               string response = Encoding.ASCII.GetString(buffer, 0, num_bytes);
+                string response = Encoding.ASCII.GetString(buffer, 0, num_bytes);
                 return response;
             }
-           
+
         }
     }
 
@@ -225,7 +252,7 @@ namespace Messaging
     public class ControlsUpdate
     {
         public double Throttle { get; set; } = 0;
-        public double ElevatorPitch { get; set; } = 0;  
+        public double ElevatorPitch { get; set; } = 0;
         public ControlsUpdate(double newThrottle, double newElevatorPitch)
         {
             Throttle = newThrottle;
@@ -235,16 +262,16 @@ namespace Messaging
 
     public class TelemetryUpdate
     {
-         public double Altitude { get; set; } = 0;
-         public double Speed  { get; set; } = 0;
+        public double Altitude { get; set; } = 0;
+        public double Speed { get; set; } = 0;
         public double VerticalSpeed { get; set; } = 0;
-         public double Pitch { get; set; } = 0;
+        public double Pitch { get; set; } = 0;
         public int WarningCode { get; set; } = 0;
         public double Throttle { get; set; } = 0;
 
         public double ElevatorPitch { get; set; } = 0;
 
-        public TelemetryUpdate(double altitude, double speed, double verticalSpeed, double pitch,int warningCode, double throttle, double elevatorPitch)
+        public TelemetryUpdate(double altitude, double speed, double verticalSpeed, double pitch, int warningCode, double throttle, double elevatorPitch)
         {
             Altitude = altitude;
             Speed = speed;

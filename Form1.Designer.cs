@@ -62,6 +62,7 @@
             groupBox4 = new GroupBox();
             groupBox5 = new GroupBox();
             Data_Tabel = new DataGridView();
+            Date = new DataGridViewTextBoxColumn();
             Altitude = new DataGridViewTextBoxColumn();
             Speed = new DataGridViewTextBoxColumn();
             Pitch = new DataGridViewTextBoxColumn();
@@ -386,9 +387,9 @@
             // groupBox5
             // 
             groupBox5.Controls.Add(Data_Tabel);
-            groupBox5.Location = new Point(285, 244);
+            groupBox5.Location = new Point(264, 244);
             groupBox5.Name = "groupBox5";
-            groupBox5.Size = new Size(714, 298);
+            groupBox5.Size = new Size(735, 307);
             groupBox5.TabIndex = 5;
             groupBox5.TabStop = false;
             groupBox5.Text = "Telemetry History";
@@ -396,11 +397,17 @@
             // Data_Tabel
             // 
             Data_Tabel.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            Data_Tabel.Columns.AddRange(new DataGridViewColumn[] { Altitude, Speed, Pitch, Vertical_Speed, Column4, Column5, Warning_Code });
-            Data_Tabel.Location = new Point(0, 22);
+            Data_Tabel.Columns.AddRange(new DataGridViewColumn[] { Date, Altitude, Speed, Pitch, Vertical_Speed, Column4, Column5, Warning_Code });
+            Data_Tabel.Location = new Point(0, 51);
             Data_Tabel.Name = "Data_Tabel";
-            Data_Tabel.Size = new Size(708, 270);
+            Data_Tabel.Size = new Size(735, 256);
             Data_Tabel.TabIndex = 6;
+            // 
+            // Date
+            // 
+            Date.HeaderText = "Date";
+            Date.Name = "Date";
+            Date.Width = 140;
             // 
             // Altitude
             // 
@@ -411,6 +418,7 @@
             // 
             Speed.HeaderText = "Speed";
             Speed.Name = "Speed";
+            Speed.Width = 80;
             // 
             // Pitch
             // 
@@ -426,22 +434,25 @@
             // 
             Column4.HeaderText = "Throttle";
             Column4.Name = "Column4";
+            Column4.Width = 55;
             // 
             // Column5
             // 
             Column5.HeaderText = "Elevator Pitch";
             Column5.Name = "Column5";
+            Column5.Width = 55;
             // 
             // Warning_Code
             // 
             Warning_Code.HeaderText = "Warning Code";
             Warning_Code.Name = "Warning_Code";
+            Warning_Code.Width = 53;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1011, 563);
+            ClientSize = new Size(1005, 563);
             Controls.Add(groupBox5);
             Controls.Add(groupBox4);
             Controls.Add(groupBox3);
@@ -498,6 +509,7 @@
         private Label lblWarning_Code;
         private Label Connect_Statu;
         private DataGridView Data_Tabel;
+        private DataGridViewTextBoxColumn Date;
         private DataGridViewTextBoxColumn Altitude;
         private DataGridViewTextBoxColumn Speed;
         private DataGridViewTextBoxColumn Pitch;
