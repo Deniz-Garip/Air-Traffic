@@ -1,13 +1,15 @@
 ﻿using Messaging;
 using Microsoft.VisualBasic;
 using System.ComponentModel;
+using System.Diagnostics.Eventing.Reader;
 using System.Net;
 using System.Net.Sockets;
+using System.Reflection.Emit;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using static System.Net.Mime.MediaTypeNames;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+using static System.Net.Mime.MediaTypeNames; // This line seems to be incomplete or incorrect. It might be a typo or an unnecessary import.
+using static System.Runtime.InteropServices.JavaScript.JSType; // This line seems to be incomplete or incorrect. It might be a typo or an unnecessary import.
 
 namespace Air_Traffic
 {
@@ -18,6 +20,7 @@ namespace Air_Traffic
 
         private bool found = true;
         private bool connected = false;
+        List<string> name = new List<string>();
         public Form1()
         {
             InitializeComponent();
@@ -153,14 +156,40 @@ namespace Air_Traffic
 
             DateTime now = DateTime.Now;
             Data_Tabel.Rows.Insert(0);
-            Data_Tabel.Rows[0].Cells["Date"].Value = now;
-            Data_Tabel.Rows[0].Cells["Altitude"].Value = data.Altitude;
-            Data_Tabel.Rows[0].Cells["Speed"].Value = data.Speed;
-            Data_Tabel.Rows[0].Cells["Vertical_Speed"].Value = data.VerticalSpeed;
-            Data_Tabel.Rows[0].Cells["Pitch"].Value = data.Pitch;
-            Data_Tabel.Rows[0].Cells["Warning_Code"].Value = data.WarningCode;
-            Data_Tabel.Rows[0].Cells["Column4"].Value = data.Throttle;
-            Data_Tabel.Rows[0].Cells["Column5"].Value = data.ElevatorPitch;
+            if (!name.Contains("Date"))
+            {
+                Data_Tabel.Rows[0].Cells["Date"].Value = now;
+            }
+            else if (!name.Contains("Altitude"))
+            {
+                Data_Tabel.Rows[0].Cells["Altitude"].Value = data.Altitude;
+            }
+            else if (!name.Contains("Speed"))
+            {
+                Data_Tabel.Rows[0].Cells["Speed"].Value = data.Speed;
+            }
+            else if (!name.Contains("Vertical_Speeds"))
+            {
+                Data_Tabel.Rows[0].Cells["Vertical_Speed"].Value = data.VerticalSpeed;
+            }
+            else if (!name.Contains("Pitch"))
+            {
+                Data_Tabel.Rows[0].Cells["Pitch"].Value = data.Pitch;
+            }
+            else if (!name.Contains("Warning_Code"))
+            {    
+                Data_Tabel.Rows[0].Cells["Warning_Code"].Value = data.WarningCode;
+            }
+            else if(!name.Contains("tbl_Throttle"))
+            {
+                Data_Tabel.Rows[0].Cells["tbl_Throttle"].Value = data.Throttle;
+            }
+            else if(!name.Contains("tBL_Elevator_Pitch"))
+            {
+                Data_Tabel.Rows[0].Cells["tBL_Elevator_Pitch"].Value = data.ElevatorPitch;
+            }
+           
+           
 
             if (data.WarningCode == 1)
             {
@@ -175,10 +204,91 @@ namespace Air_Traffic
 
         }
 
-        private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        private void throttleToolStripMenuItem_Click(object sender, EventArgs e)
         {
+         ToolStripMenuItem tabel = (ToolStripMenuItem)sender;
+        
+           switch(tabel.Name)
+            {
+                case "throttleToolStripMenuItem":
+                    Data_Tabel.Columns.Remove("tbl_Throttle");
+                    name.Add("Throttle");
+                    break;
+
+                case "elevatorPitchToolStripMenuItem":
+                    Data_Tabel.Columns.Remove("tBL_Elevator_Pitch");
+                    name.Add("Elevator_Pitch");
+                    break;
+                case "altitudeToolStripMenuItem":
+                    Data_Tabel.Columns.Remove("Altitude");
+                    name.Add("Altitude");
+                    break;
+                case "speedToolStripMenuItem":
+                    Data_Tabel.Columns.Remove("Speed");
+                    name.Add("Speed");
+                    break;
+                case "verticalSpeedToolStripMenuItem":
+                    Data_Tabel.Columns.Remove("Vertical_Speed");
+                    name.Add("Vertical_Speed");
+                    break;
+                case "pitchToolStripMenuItem":
+                    Data_Tabel.Columns.Remove("Pitch");
+                    name.Add("Pitch");
+                    break;
+                case "warningCodeToolStripMenuItem":
+                    Data_Tabel.Columns.Remove("Warning_Code");
+                    name.Add("Warning_Code");
+                    break;
+                case "dateToolStripMenuItem":
+                    Data_Tabel.Columns.Remove("Date");
+                    name.Add("Date");
+                    break;
+            }
+        }
+
+        private void throttleToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            ToolStripMenuItem tabel = (ToolStripMenuItem)sender;
+            switch (tabel.Name)
+            {
+                case "throttleToolStripMenuItem1":
+                    Data_Tabel.Columns.Add("tbl_Throttle", "Throttle");
+                    name.Remove("Throttle");
+                    break;
+                case "elevatorPitchToolStripMenuItem1":
+                    Data_Tabel.Columns.Add("tBL_Elevator_Pitch", "Elevator Pitch");
+                    name.Remove("Elevator_Pitch");
+                    break;
+                case "altitudeToolStripMenuItem1":
+                    Data_Tabel.Columns.Add("Altitude", "Altitude");
+                    name.Remove("Altitude");
+                    break;
+                case "speedToolStripMenuItem1":
+                    Data_Tabel.Columns.Add("Speed", "Speed");
+                    name.Remove("Speed");
+                    break;
+                case "verticalSpeedToolStripMenuItem1":
+                    Data_Tabel.Columns.Add("Vertical_Speed", "Vertical Speed");
+                    name.Remove("Vertical_Speed");
+                    break;
+                case "pitchToolStripMenuItem1":
+                    Data_Tabel.Columns.Add("Pitch", "Pitch");
+                    name.Remove("Pitch");
+                    break;
+                case "dateToolStripMenuItem1":
+                    Data_Tabel.Columns.Add("Date", "Date");
+                    name.Remove("Date");
+                    break;
+                case "warningCodeToolStripMenuItem1":
+                    Data_Tabel.Columns.Add("Warning_Code", "Warning Code");
+                    name.Remove("Warning_Code");
+                    break;
+
+            }
 
         }
+
+      
     }
     public class Connections
     {
