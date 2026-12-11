@@ -21,6 +21,7 @@ namespace Air_Traffic
         private bool found = true;
         private bool connected = false;
         List<string> name = new List<string>();
+        List<string> example= new List<string>();
         public Form1()
         {
             InitializeComponent();
@@ -177,19 +178,19 @@ namespace Air_Traffic
                 Data_Tabel.Rows[0].Cells["Pitch"].Value = data.Pitch;
             }
             else if (!name.Contains("Warning_Code"))
-            {    
+            {
                 Data_Tabel.Rows[0].Cells["Warning_Code"].Value = data.WarningCode;
             }
-            else if(!name.Contains("tbl_Throttle"))
+            else if (!name.Contains("tbl_Throttle"))
             {
                 Data_Tabel.Rows[0].Cells["tbl_Throttle"].Value = data.Throttle;
             }
-            else if(!name.Contains("tBL_Elevator_Pitch"))
+            else if (!name.Contains("tBL_Elevator_Pitch"))
             {
                 Data_Tabel.Rows[0].Cells["tBL_Elevator_Pitch"].Value = data.ElevatorPitch;
             }
-           
-           
+
+
 
             if (data.WarningCode == 1)
             {
@@ -206,9 +207,9 @@ namespace Air_Traffic
 
         private void throttleToolStripMenuItem_Click(object sender, EventArgs e)
         {
-         ToolStripMenuItem tabel = (ToolStripMenuItem)sender;
-        
-           switch(tabel.Name)
+            ToolStripMenuItem tabel = (ToolStripMenuItem)sender;
+
+            switch (tabel.Name)
             {
                 case "throttleToolStripMenuItem":
                     Data_Tabel.Columns.Remove("tbl_Throttle");
@@ -288,7 +289,146 @@ namespace Air_Traffic
 
         }
 
-      
+        private void guideToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+            panel1.Visible = true;
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            //TrackBar trackBar = (TrackBar)sender;
+            Button button = (Button)sender;
+
+            if (button == Close_the_Guide)
+            {
+                panel1.Visible = false;
+            }
+
+            else if (button == Next_page)
+            {
+                panel1.Visible = false;
+                MessageBox.Show(panel2.Visible.ToString());
+                panel2.Visible = true;
+                MessageBox.Show(panel2.Visible.ToString());
+            }
+            else if (button == Close_the_Guide1)
+             {
+                 panel2.Visible = false;
+             }
+
+
+             else if (button == Next_page1)
+             {
+                MessageBox.Show(panel3.Visible.ToString());
+                panel2.Visible = false;
+                MessageBox.Show(panel3.Visible.ToString());
+                panel3.Visible = true;
+             }
+
+             else if (button == Close_the_Guide2)
+             {
+                 panel3.Visible = false;
+             }
+
+
+             /*    if (trackBar == Exam_Throttle)
+                 {
+                     double throttle_value = Throttle.Value;
+                     Value_Throttle.Text = throttle_value + "%";
+                 }
+                 else if (trackBar == Exam_Elecator_Pitch)
+                 {
+
+                     double pitch_value = Exam_Elecator_Pitch.Value;
+                     Value_Pitch.Text = pitch_value + "%";
+                 }
+              */
+        }
+
+        private void Delete_Date_Click(object sender, EventArgs e)
+        {
+            ToolStripMenuItem tabel = (ToolStripMenuItem)sender;
+            switch (tabel.Name)
+            {
+                case "Delete_Date":
+                    Data_Tabel.Columns.Add("Example_Throttle", "Throttle");
+                    example.Remove("Throttle");
+                    break;
+                case "Delete_Elevator_Pitch":
+                    Data_Tabel.Columns.Add("Example_Elevator_Pitch", "Elevator Pitch");
+                    example.Remove("Elevator_Pitch");
+                    break;
+                case "Delete_Altitude":
+                    Data_Tabel.Columns.Add("Example_Altitude", "Altitude");
+                    example.Remove("Altitude");
+                    break;
+                case "Delete_Speed":
+                    Data_Tabel.Columns.Add("Example_Speed", "Speed");
+                    example.Remove("Speed");
+                    break;
+                case "Delete_Vertical_Speed":
+                    Data_Tabel.Columns.Add("Example_Vertical_Speed", "Vertical Speed");
+                    example.Remove("Vertical_Speed");
+                    break;
+                case "Delete_Pitch":
+                    Data_Tabel.Columns.Add("Example_Pitch", "Pitch");
+                    example.Remove("Pitch");
+                    break;
+                case "Delete_Throttle":
+                    Data_Tabel.Columns.Add("Example_Throttle", "Throttle");
+                    example.Remove("Throttle");
+                    break;
+                case "Delete_Warning_Code":
+                    Data_Tabel.Columns.Add("Example_Warning_Code", "Warning Code");
+                    example.Remove("Warning_Code");
+                    break;
+
+            }
+        }
+
+        private void Add_Date_Click(object sender, EventArgs e)
+        {
+            ToolStripMenuItem tabel = (ToolStripMenuItem)sender;
+
+            switch (tabel.Name)
+            {
+                case "Delete_Throttle":
+                    Data_Tabel.Columns.Remove("Example_Throttle");
+                    example.Add("Throttle");
+                    break;
+
+                case "Delete_Elevator_Pitch":
+                    Data_Tabel.Columns.Remove("Example_Elevator_Pitch");
+                    example.Add("Elevator_Pitch");
+                    break;
+                case "Delete_Altitude":
+                    Data_Tabel.Columns.Remove("Example_Altitude");
+                    example.Add("Altitude");
+                    break;
+                case "Delete_Speed":
+                    Data_Tabel.Columns.Remove("Example_Speed");
+                    example.Add("Speed");
+                    break;
+                case "Delete_Vertical_Speed":
+                    Data_Tabel.Columns.Remove("Example_Vertical_Speed");
+                    example.Add("Vertical_Speed");
+                    break;
+                case "Delete_Pitch":
+                    Data_Tabel.Columns.Remove("Example_Pitch");
+                    example.Add("Pitch");
+                    break;
+                case "Delete_Warning_Code":
+                    Data_Tabel.Columns.Remove("Example_Warning_Code");
+                    example.Add("Warning_Code");
+                    break;
+                case "Delete_Date":
+                    Data_Tabel.Columns.Remove("Example_Date");
+                    example.Add("Date");
+                    break;
+            }
+        }
     }
     public class Connections
     {

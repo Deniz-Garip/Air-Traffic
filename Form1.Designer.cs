@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             groupBox1 = new GroupBox();
             Connect_Statu = new Label();
             Disconnect = new Button();
@@ -59,17 +60,14 @@
             lblPitch = new Label();
             lblSpeed = new Label();
             lblAltitude = new Label();
+            panel1 = new Panel();
+            pictureBox2 = new PictureBox();
+            Close_the_Guide = new Button();
+            Next_page = new Button();
+            label1 = new Label();
+            pictureBox1 = new PictureBox();
             groupBox4 = new GroupBox();
             groupBox5 = new GroupBox();
-            Data_Tabel = new DataGridView();
-            Date = new DataGridViewTextBoxColumn();
-            Altitude = new DataGridViewTextBoxColumn();
-            Speed = new DataGridViewTextBoxColumn();
-            Pitch = new DataGridViewTextBoxColumn();
-            Vertical_Speed = new DataGridViewTextBoxColumn();
-            tbl_Throttle = new DataGridViewTextBoxColumn();
-            tBL_Elevator_Pitch = new DataGridViewTextBoxColumn();
-            Warning_Code = new DataGridViewTextBoxColumn();
             menuStrip1 = new MenuStrip();
             tableToolStripMenuItem = new ToolStripMenuItem();
             addToolStripMenuItem = new ToolStripMenuItem();
@@ -90,14 +88,83 @@
             throttleToolStripMenuItem = new ToolStripMenuItem();
             elevatorPitchToolStripMenuItem = new ToolStripMenuItem();
             warningCodeToolStripMenuItem = new ToolStripMenuItem();
+            Data_Tabel = new DataGridView();
+            Date = new DataGridViewTextBoxColumn();
+            Altitude = new DataGridViewTextBoxColumn();
+            Speed = new DataGridViewTextBoxColumn();
+            Pitch = new DataGridViewTextBoxColumn();
+            Vertical_Speed = new DataGridViewTextBoxColumn();
+            tbl_Throttle = new DataGridViewTextBoxColumn();
+            tBL_Elevator_Pitch = new DataGridViewTextBoxColumn();
+            Warning_Code = new DataGridViewTextBoxColumn();
+            menuStrip2 = new MenuStrip();
+            guideToolStripMenuItem = new ToolStripMenuItem();
+            panel2 = new Panel();
+            panel3 = new Panel();
+            Close_the_Guide2 = new Button();
+            label3 = new Label();
+            dataGridView1 = new DataGridView();
+            Example_Date = new DataGridViewTextBoxColumn();
+            Example_Altitude = new DataGridViewTextBoxColumn();
+            Example_Speed = new DataGridViewTextBoxColumn();
+            Example_Pitch = new DataGridViewTextBoxColumn();
+            Example_Vertical_Speed = new DataGridViewTextBoxColumn();
+            Example_Throttle = new DataGridViewTextBoxColumn();
+            Example_Elevator_Pitch = new DataGridViewTextBoxColumn();
+            Example_Warning_Code = new DataGridViewTextBoxColumn();
+            menuStrip3 = new MenuStrip();
+            tableToolStripMenuItem1 = new ToolStripMenuItem();
+            addToolStripMenuItem1 = new ToolStripMenuItem();
+            Add_Date = new ToolStripMenuItem();
+            Add_Altitude = new ToolStripMenuItem();
+            Add_Speed = new ToolStripMenuItem();
+            Add_Pitch = new ToolStripMenuItem();
+            Add_Vertical_Speed = new ToolStripMenuItem();
+            Add_Throttle = new ToolStripMenuItem();
+            Add_Elevator_Pitch = new ToolStripMenuItem();
+            Add_Warning_Code = new ToolStripMenuItem();
+            deleteToolStripMenuItem1 = new ToolStripMenuItem();
+            Delete_Date = new ToolStripMenuItem();
+            altitudeToolStripMenuItem3 = new ToolStripMenuItem();
+            Delete_Speed = new ToolStripMenuItem();
+            Delete_Pitch = new ToolStripMenuItem();
+            Delete_Vertical_Speed = new ToolStripMenuItem();
+            Delete_Throttle = new ToolStripMenuItem();
+            Delete_Elevator_Pitch = new ToolStripMenuItem();
+            Delete_Warning_Code = new ToolStripMenuItem();
+            Close_the_Guide1 = new Button();
+            pictureBox4 = new PictureBox();
+            pictureBox3 = new PictureBox();
+            groupBox6 = new GroupBox();
+            Value_Pitch = new Label();
+            Value_Throttle = new Label();
+            Exam_Elecator_Pitch = new TrackBar();
+            label6 = new Label();
+            label8 = new Label();
+            Exam_Throttle = new TrackBar();
+            label2 = new Label();
+            Next_page1 = new Button();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Elevator_Pitch).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Throttle).BeginInit();
             groupBox3.SuspendLayout();
+            panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             groupBox5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)Data_Tabel).BeginInit();
             menuStrip1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)Data_Tabel).BeginInit();
+            menuStrip2.SuspendLayout();
+            panel2.SuspendLayout();
+            panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            menuStrip3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
+            groupBox6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)Exam_Elecator_Pitch).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)Exam_Throttle).BeginInit();
             SuspendLayout();
             // 
             // groupBox1
@@ -110,7 +177,7 @@
             groupBox1.Controls.Add(IP_Address);
             groupBox1.Controls.Add(lblPort);
             groupBox1.Controls.Add(lblIP_Address);
-            groupBox1.Location = new Point(13, 12);
+            groupBox1.Location = new Point(19, 35);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(222, 198);
             groupBox1.TabIndex = 2;
@@ -194,9 +261,9 @@
             groupBox2.Controls.Add(Elevator_Pitch_Value);
             groupBox2.Controls.Add(label4);
             groupBox2.Controls.Add(Throttle);
-            groupBox2.Location = new Point(13, 216);
+            groupBox2.Location = new Point(13, 244);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(245, 326);
+            groupBox2.Size = new Size(245, 307);
             groupBox2.TabIndex = 3;
             groupBox2.TabStop = false;
             groupBox2.Text = "Contorl Panels";
@@ -396,79 +463,88 @@
             lblAltitude.TabIndex = 0;
             lblAltitude.Text = "Altitude:";
             // 
+            // panel1
+            // 
+            panel1.BackColor = SystemColors.Control;
+            panel1.Controls.Add(pictureBox2);
+            panel1.Controls.Add(Close_the_Guide);
+            panel1.Controls.Add(Next_page);
+            panel1.Controls.Add(label1);
+            panel1.Controls.Add(pictureBox1);
+            panel1.ForeColor = Color.Black;
+            panel1.Location = new Point(215, 27);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(630, 328);
+            panel1.TabIndex = 7;
+            panel1.Visible = false;
+            // 
+            // pictureBox2
+            // 
+            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
+            pictureBox2.Location = new Point(6, 116);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(217, 191);
+            pictureBox2.TabIndex = 15;
+            pictureBox2.TabStop = false;
+            // 
+            // Close_the_Guide
+            // 
+            Close_the_Guide.Location = new Point(522, 6);
+            Close_the_Guide.Name = "Close_the_Guide";
+            Close_the_Guide.Size = new Size(105, 23);
+            Close_the_Guide.TabIndex = 18;
+            Close_the_Guide.Text = "Close the Guide";
+            Close_the_Guide.UseVisualStyleBackColor = true;
+            Close_the_Guide.Click += button1_Click;
+            // 
+            // Next_page
+            // 
+            Next_page.Location = new Point(471, 300);
+            Next_page.Name = "Next_page";
+            Next_page.Size = new Size(75, 23);
+            Next_page.TabIndex = 17;
+            Next_page.Text = "Next page";
+            Next_page.UseVisualStyleBackColor = true;
+            Next_page.Click += button1_Click;
+            // 
+            // label1
+            // 
+            label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            label1.AutoSize = true;
+            label1.Location = new Point(229, 131);
+            label1.Name = "label1";
+            label1.Size = new Size(317, 120);
+            label1.TabIndex = 16;
+            label1.Text = resources.GetString("label1.Text");
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(3, 21);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(521, 88);
+            pictureBox1.TabIndex = 14;
+            pictureBox1.TabStop = false;
+            // 
             // groupBox4
             // 
             groupBox4.Location = new Point(596, 37);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(403, 201);
+            groupBox4.Size = new Size(388, 201);
             groupBox4.TabIndex = 5;
             groupBox4.TabStop = false;
             groupBox4.Text = "Warings";
             // 
             // groupBox5
             // 
-            groupBox5.Controls.Add(Data_Tabel);
             groupBox5.Controls.Add(menuStrip1);
+            groupBox5.Controls.Add(Data_Tabel);
             groupBox5.Location = new Point(264, 244);
             groupBox5.Name = "groupBox5";
             groupBox5.Size = new Size(735, 307);
             groupBox5.TabIndex = 5;
             groupBox5.TabStop = false;
             groupBox5.Text = "Telemetry History";
-            // 
-            // Data_Tabel
-            // 
-            Data_Tabel.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            Data_Tabel.Columns.AddRange(new DataGridViewColumn[] { Date, Altitude, Speed, Pitch, Vertical_Speed, tbl_Throttle, tBL_Elevator_Pitch, Warning_Code });
-            Data_Tabel.Location = new Point(0, 51);
-            Data_Tabel.Name = "Data_Tabel";
-            Data_Tabel.Size = new Size(729, 256);
-            Data_Tabel.TabIndex = 6;
-            // 
-            // Date
-            // 
-            Date.HeaderText = "Date";
-            Date.Name = "Date";
-            Date.Width = 140;
-            // 
-            // Altitude
-            // 
-            Altitude.HeaderText = "Altitude";
-            Altitude.Name = "Altitude";
-            // 
-            // Speed
-            // 
-            Speed.HeaderText = "Speed";
-            Speed.Name = "Speed";
-            Speed.Width = 80;
-            // 
-            // Pitch
-            // 
-            Pitch.HeaderText = "Pitch";
-            Pitch.Name = "Pitch";
-            // 
-            // Vertical_Speed
-            // 
-            Vertical_Speed.HeaderText = "Vertical_Speed";
-            Vertical_Speed.Name = "Vertical_Speed";
-            // 
-            // tbl_Throttle
-            // 
-            tbl_Throttle.HeaderText = "Throttle";
-            tbl_Throttle.Name = "tbl_Throttle";
-            tbl_Throttle.Width = 55;
-            // 
-            // tBL_Elevator_Pitch
-            // 
-            tBL_Elevator_Pitch.HeaderText = "Elevator Pitch";
-            tBL_Elevator_Pitch.Name = "tBL_Elevator_Pitch";
-            tBL_Elevator_Pitch.Width = 55;
-            // 
-            // Warning_Code
-            // 
-            Warning_Code.HeaderText = "Warning Code";
-            Warning_Code.Name = "Warning_Code";
-            Warning_Code.Width = 55;
             // 
             // menuStrip1
             // 
@@ -490,62 +566,62 @@
             // 
             addToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { dateToolStripMenuItem1, altitudeToolStripMenuItem1, speedToolStripMenuItem1, pitchToolStripMenuItem1, verticalSpeedToolStripMenuItem1, throttleToolStripMenuItem1, elevatorPitchToolStripMenuItem1, warningCodeToolStripMenuItem1 });
             addToolStripMenuItem.Name = "addToolStripMenuItem";
-            addToolStripMenuItem.Size = new Size(180, 22);
+            addToolStripMenuItem.Size = new Size(107, 22);
             addToolStripMenuItem.Text = "Add";
             // 
             // dateToolStripMenuItem1
             // 
             dateToolStripMenuItem1.Name = "dateToolStripMenuItem1";
-            dateToolStripMenuItem1.Size = new Size(180, 22);
+            dateToolStripMenuItem1.Size = new Size(150, 22);
             dateToolStripMenuItem1.Text = "Date";
             dateToolStripMenuItem1.Click += throttleToolStripMenuItem1_Click;
             // 
             // altitudeToolStripMenuItem1
             // 
             altitudeToolStripMenuItem1.Name = "altitudeToolStripMenuItem1";
-            altitudeToolStripMenuItem1.Size = new Size(180, 22);
+            altitudeToolStripMenuItem1.Size = new Size(150, 22);
             altitudeToolStripMenuItem1.Text = "Altitude";
             altitudeToolStripMenuItem1.Click += throttleToolStripMenuItem1_Click;
             // 
             // speedToolStripMenuItem1
             // 
             speedToolStripMenuItem1.Name = "speedToolStripMenuItem1";
-            speedToolStripMenuItem1.Size = new Size(180, 22);
+            speedToolStripMenuItem1.Size = new Size(150, 22);
             speedToolStripMenuItem1.Text = "Speed";
             speedToolStripMenuItem1.Click += throttleToolStripMenuItem1_Click;
             // 
             // pitchToolStripMenuItem1
             // 
             pitchToolStripMenuItem1.Name = "pitchToolStripMenuItem1";
-            pitchToolStripMenuItem1.Size = new Size(180, 22);
+            pitchToolStripMenuItem1.Size = new Size(150, 22);
             pitchToolStripMenuItem1.Text = "Pitch";
             pitchToolStripMenuItem1.Click += throttleToolStripMenuItem1_Click;
             // 
             // verticalSpeedToolStripMenuItem1
             // 
             verticalSpeedToolStripMenuItem1.Name = "verticalSpeedToolStripMenuItem1";
-            verticalSpeedToolStripMenuItem1.Size = new Size(180, 22);
+            verticalSpeedToolStripMenuItem1.Size = new Size(150, 22);
             verticalSpeedToolStripMenuItem1.Text = "Vertical Speed";
             verticalSpeedToolStripMenuItem1.Click += throttleToolStripMenuItem1_Click;
             // 
             // throttleToolStripMenuItem1
             // 
             throttleToolStripMenuItem1.Name = "throttleToolStripMenuItem1";
-            throttleToolStripMenuItem1.Size = new Size(180, 22);
+            throttleToolStripMenuItem1.Size = new Size(150, 22);
             throttleToolStripMenuItem1.Text = "Throttle";
             throttleToolStripMenuItem1.Click += throttleToolStripMenuItem1_Click;
             // 
             // elevatorPitchToolStripMenuItem1
             // 
             elevatorPitchToolStripMenuItem1.Name = "elevatorPitchToolStripMenuItem1";
-            elevatorPitchToolStripMenuItem1.Size = new Size(180, 22);
+            elevatorPitchToolStripMenuItem1.Size = new Size(150, 22);
             elevatorPitchToolStripMenuItem1.Text = "Elevator Pitch";
             elevatorPitchToolStripMenuItem1.Click += throttleToolStripMenuItem1_Click;
             // 
             // warningCodeToolStripMenuItem1
             // 
             warningCodeToolStripMenuItem1.Name = "warningCodeToolStripMenuItem1";
-            warningCodeToolStripMenuItem1.Size = new Size(180, 22);
+            warningCodeToolStripMenuItem1.Size = new Size(150, 22);
             warningCodeToolStripMenuItem1.Text = "Warning Code";
             warningCodeToolStripMenuItem1.Click += throttleToolStripMenuItem1_Click;
             // 
@@ -553,7 +629,7 @@
             // 
             deleteToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { dateToolStripMenuItem, altitudeToolStripMenuItem, speedToolStripMenuItem, pitchToolStripMenuItem, verticalSpeedToolStripMenuItem, throttleToolStripMenuItem, elevatorPitchToolStripMenuItem, warningCodeToolStripMenuItem });
             deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
-            deleteToolStripMenuItem.Size = new Size(180, 22);
+            deleteToolStripMenuItem.Size = new Size(107, 22);
             deleteToolStripMenuItem.Text = "Delete";
             // 
             // dateToolStripMenuItem
@@ -612,16 +688,444 @@
             warningCodeToolStripMenuItem.Text = "Warning Code";
             warningCodeToolStripMenuItem.Click += throttleToolStripMenuItem_Click;
             // 
+            // Data_Tabel
+            // 
+            Data_Tabel.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            Data_Tabel.Columns.AddRange(new DataGridViewColumn[] { Date, Altitude, Speed, Pitch, Vertical_Speed, tbl_Throttle, tBL_Elevator_Pitch, Warning_Code });
+            Data_Tabel.Location = new Point(0, 48);
+            Data_Tabel.Name = "Data_Tabel";
+            Data_Tabel.Size = new Size(729, 256);
+            Data_Tabel.TabIndex = 6;
+            // 
+            // Date
+            // 
+            Date.HeaderText = "Date";
+            Date.Name = "Date";
+            Date.Width = 140;
+            // 
+            // Altitude
+            // 
+            Altitude.HeaderText = "Altitude";
+            Altitude.Name = "Altitude";
+            // 
+            // Speed
+            // 
+            Speed.HeaderText = "Speed";
+            Speed.Name = "Speed";
+            Speed.Width = 80;
+            // 
+            // Pitch
+            // 
+            Pitch.HeaderText = "Pitch";
+            Pitch.Name = "Pitch";
+            // 
+            // Vertical_Speed
+            // 
+            Vertical_Speed.HeaderText = "Vertical_Speed";
+            Vertical_Speed.Name = "Vertical_Speed";
+            // 
+            // tbl_Throttle
+            // 
+            tbl_Throttle.HeaderText = "Throttle";
+            tbl_Throttle.Name = "tbl_Throttle";
+            tbl_Throttle.Width = 55;
+            // 
+            // tBL_Elevator_Pitch
+            // 
+            tBL_Elevator_Pitch.HeaderText = "Elevator Pitch";
+            tBL_Elevator_Pitch.Name = "tBL_Elevator_Pitch";
+            tBL_Elevator_Pitch.Width = 55;
+            // 
+            // Warning_Code
+            // 
+            Warning_Code.HeaderText = "Warning Code";
+            Warning_Code.Name = "Warning_Code";
+            Warning_Code.Width = 55;
+            // 
+            // menuStrip2
+            // 
+            menuStrip2.Items.AddRange(new ToolStripItem[] { guideToolStripMenuItem });
+            menuStrip2.Location = new Point(0, 0);
+            menuStrip2.Name = "menuStrip2";
+            menuStrip2.Size = new Size(1005, 24);
+            menuStrip2.TabIndex = 6;
+            menuStrip2.Text = "menuStrip2";
+            // 
+            // guideToolStripMenuItem
+            // 
+            guideToolStripMenuItem.Name = "guideToolStripMenuItem";
+            guideToolStripMenuItem.Size = new Size(50, 20);
+            guideToolStripMenuItem.Text = "Guide";
+            guideToolStripMenuItem.Click += guideToolStripMenuItem_Click;
+            // 
+            // panel2
+            // 
+            panel2.BackColor = SystemColors.Control;
+            panel2.Controls.Add(panel3);
+            panel2.Controls.Add(Close_the_Guide1);
+            panel2.Controls.Add(pictureBox4);
+            panel2.Controls.Add(pictureBox3);
+            panel2.Controls.Add(groupBox6);
+            panel2.Controls.Add(label2);
+            panel2.Controls.Add(Next_page1);
+            panel2.ForeColor = Color.Black;
+            panel2.Location = new Point(0, 0);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(1005, 581);
+            panel2.TabIndex = 19;
+            panel2.Visible = false;
+            // 
+            // panel3
+            // 
+            panel3.Controls.Add(Close_the_Guide2);
+            panel3.Controls.Add(label3);
+            panel3.Controls.Add(dataGridView1);
+            panel3.Controls.Add(menuStrip3);
+            panel3.Location = new Point(0, 0);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(1017, 581);
+            panel3.TabIndex = 21;
+            panel3.Visible = false;
+            // 
+            // Close_the_Guide2
+            // 
+            Close_the_Guide2.Location = new Point(767, 31);
+            Close_the_Guide2.Name = "Close_the_Guide2";
+            Close_the_Guide2.Size = new Size(105, 23);
+            Close_the_Guide2.TabIndex = 22;
+            Close_the_Guide2.Text = "Close the Guide";
+            Close_the_Guide2.UseVisualStyleBackColor = true;
+            Close_the_Guide2.Click += button1_Click;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(90, 132);
+            label3.Name = "label3";
+            label3.Size = new Size(38, 15);
+            label3.TabIndex = 20;
+            label3.Text = "label3";
+            // 
+            // dataGridView1
+            // 
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Example_Date, Example_Altitude, Example_Speed, Example_Pitch, Example_Vertical_Speed, Example_Throttle, Example_Elevator_Pitch, Example_Warning_Code });
+            dataGridView1.Location = new Point(6, 182);
+            dataGridView1.Name = "dataGridView1";
+            dataGridView1.Size = new Size(733, 245);
+            dataGridView1.TabIndex = 7;
+            // 
+            // Example_Date
+            // 
+            Example_Date.HeaderText = "Date";
+            Example_Date.Name = "Example_Date";
+            Example_Date.Width = 140;
+            // 
+            // Example_Altitude
+            // 
+            Example_Altitude.HeaderText = "Altitude";
+            Example_Altitude.Name = "Example_Altitude";
+            // 
+            // Example_Speed
+            // 
+            Example_Speed.HeaderText = "Speed";
+            Example_Speed.Name = "Example_Speed";
+            Example_Speed.Width = 80;
+            // 
+            // Example_Pitch
+            // 
+            Example_Pitch.HeaderText = "Pitch";
+            Example_Pitch.Name = "Example_Pitch";
+            // 
+            // Example_Vertical_Speed
+            // 
+            Example_Vertical_Speed.HeaderText = "Vertical_Speed";
+            Example_Vertical_Speed.Name = "Example_Vertical_Speed";
+            // 
+            // Example_Throttle
+            // 
+            Example_Throttle.HeaderText = "Throttle";
+            Example_Throttle.Name = "Example_Throttle";
+            Example_Throttle.Width = 55;
+            // 
+            // Example_Elevator_Pitch
+            // 
+            Example_Elevator_Pitch.HeaderText = "Elevator Pitch";
+            Example_Elevator_Pitch.Name = "Example_Elevator_Pitch";
+            Example_Elevator_Pitch.Width = 55;
+            // 
+            // Example_Warning_Code
+            // 
+            Example_Warning_Code.HeaderText = "Warning Code";
+            Example_Warning_Code.Name = "Example_Warning_Code";
+            Example_Warning_Code.Width = 55;
+            // 
+            // menuStrip3
+            // 
+            menuStrip3.Items.AddRange(new ToolStripItem[] { tableToolStripMenuItem1 });
+            menuStrip3.Location = new Point(0, 0);
+            menuStrip3.Name = "menuStrip3";
+            menuStrip3.Size = new Size(1017, 24);
+            menuStrip3.TabIndex = 19;
+            menuStrip3.Text = "menuStrip3";
+            // 
+            // tableToolStripMenuItem1
+            // 
+            tableToolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { addToolStripMenuItem1, deleteToolStripMenuItem1 });
+            tableToolStripMenuItem1.Name = "tableToolStripMenuItem1";
+            tableToolStripMenuItem1.Size = new Size(47, 20);
+            tableToolStripMenuItem1.Text = "Table";
+            // 
+            // addToolStripMenuItem1
+            // 
+            addToolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { Add_Date, Add_Altitude, Add_Speed, Add_Pitch, Add_Vertical_Speed, Add_Throttle, Add_Elevator_Pitch, Add_Warning_Code });
+            addToolStripMenuItem1.Name = "addToolStripMenuItem1";
+            addToolStripMenuItem1.Size = new Size(107, 22);
+            addToolStripMenuItem1.Text = "Add";
+            // 
+            // Add_Date
+            // 
+            Add_Date.Name = "Add_Date";
+            Add_Date.Size = new Size(150, 22);
+            Add_Date.Text = "Date";
+            Add_Date.Click += Add_Date_Click;
+            // 
+            // Add_Altitude
+            // 
+            Add_Altitude.Name = "Add_Altitude";
+            Add_Altitude.Size = new Size(150, 22);
+            Add_Altitude.Text = "Altitude";
+            // 
+            // Add_Speed
+            // 
+            Add_Speed.Name = "Add_Speed";
+            Add_Speed.Size = new Size(150, 22);
+            Add_Speed.Text = "Speed";
+            // 
+            // Add_Pitch
+            // 
+            Add_Pitch.Name = "Add_Pitch";
+            Add_Pitch.Size = new Size(150, 22);
+            Add_Pitch.Text = "Pitch";
+            // 
+            // Add_Vertical_Speed
+            // 
+            Add_Vertical_Speed.Name = "Add_Vertical_Speed";
+            Add_Vertical_Speed.Size = new Size(150, 22);
+            Add_Vertical_Speed.Text = "Vertical Speed";
+            // 
+            // Add_Throttle
+            // 
+            Add_Throttle.Name = "Add_Throttle";
+            Add_Throttle.Size = new Size(150, 22);
+            Add_Throttle.Text = "Throttle";
+            // 
+            // Add_Elevator_Pitch
+            // 
+            Add_Elevator_Pitch.Name = "Add_Elevator_Pitch";
+            Add_Elevator_Pitch.Size = new Size(150, 22);
+            Add_Elevator_Pitch.Text = "Elevator Pitch";
+            // 
+            // Add_Warning_Code
+            // 
+            Add_Warning_Code.Name = "Add_Warning_Code";
+            Add_Warning_Code.Size = new Size(150, 22);
+            Add_Warning_Code.Text = "Warning Code";
+            // 
+            // deleteToolStripMenuItem1
+            // 
+            deleteToolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { Delete_Date, altitudeToolStripMenuItem3, Delete_Speed, Delete_Pitch, Delete_Vertical_Speed, Delete_Throttle, Delete_Elevator_Pitch, Delete_Warning_Code });
+            deleteToolStripMenuItem1.Name = "deleteToolStripMenuItem1";
+            deleteToolStripMenuItem1.Size = new Size(107, 22);
+            deleteToolStripMenuItem1.Text = "Delete";
+            // 
+            // Delete_Date
+            // 
+            Delete_Date.Name = "Delete_Date";
+            Delete_Date.Size = new Size(150, 22);
+            Delete_Date.Text = "Date";
+            Delete_Date.Click += Delete_Date_Click;
+            // 
+            // altitudeToolStripMenuItem3
+            // 
+            altitudeToolStripMenuItem3.Name = "altitudeToolStripMenuItem3";
+            altitudeToolStripMenuItem3.Size = new Size(150, 22);
+            altitudeToolStripMenuItem3.Text = "Altitude";
+            // 
+            // Delete_Speed
+            // 
+            Delete_Speed.Name = "Delete_Speed";
+            Delete_Speed.Size = new Size(150, 22);
+            Delete_Speed.Text = "Speed";
+            // 
+            // Delete_Pitch
+            // 
+            Delete_Pitch.Name = "Delete_Pitch";
+            Delete_Pitch.Size = new Size(150, 22);
+            Delete_Pitch.Text = "Pitch";
+            // 
+            // Delete_Vertical_Speed
+            // 
+            Delete_Vertical_Speed.Name = "Delete_Vertical_Speed";
+            Delete_Vertical_Speed.Size = new Size(150, 22);
+            Delete_Vertical_Speed.Text = "Vertical Speed";
+            // 
+            // Delete_Throttle
+            // 
+            Delete_Throttle.Name = "Delete_Throttle";
+            Delete_Throttle.Size = new Size(150, 22);
+            Delete_Throttle.Text = "Throttle";
+            // 
+            // Delete_Elevator_Pitch
+            // 
+            Delete_Elevator_Pitch.Name = "Delete_Elevator_Pitch";
+            Delete_Elevator_Pitch.Size = new Size(150, 22);
+            Delete_Elevator_Pitch.Text = "Elevator Pitch";
+            // 
+            // Delete_Warning_Code
+            // 
+            Delete_Warning_Code.Name = "Delete_Warning_Code";
+            Delete_Warning_Code.Size = new Size(150, 22);
+            Delete_Warning_Code.Text = "Warning Code";
+            // 
+            // Close_the_Guide1
+            // 
+            Close_the_Guide1.Location = new Point(868, 27);
+            Close_the_Guide1.Name = "Close_the_Guide1";
+            Close_the_Guide1.Size = new Size(105, 23);
+            Close_the_Guide1.TabIndex = 18;
+            Close_the_Guide1.Text = "Close the Guide";
+            Close_the_Guide1.UseVisualStyleBackColor = true;
+            Close_the_Guide1.Click += button1_Click;
+            // 
+            // pictureBox4
+            // 
+            pictureBox4.Image = (Image)resources.GetObject("pictureBox4.Image");
+            pictureBox4.Location = new Point(53, 47);
+            pictureBox4.Name = "pictureBox4";
+            pictureBox4.Size = new Size(853, 209);
+            pictureBox4.TabIndex = 20;
+            pictureBox4.TabStop = false;
+            // 
+            // pictureBox3
+            // 
+            pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
+            pictureBox3.Location = new Point(778, 366);
+            pictureBox3.Name = "pictureBox3";
+            pictureBox3.Size = new Size(180, 82);
+            pictureBox3.SizeMode = PictureBoxSizeMode.AutoSize;
+            pictureBox3.TabIndex = 19;
+            pictureBox3.TabStop = false;
+            // 
+            // groupBox6
+            // 
+            groupBox6.Controls.Add(Value_Pitch);
+            groupBox6.Controls.Add(Value_Throttle);
+            groupBox6.Controls.Add(Exam_Elecator_Pitch);
+            groupBox6.Controls.Add(label6);
+            groupBox6.Controls.Add(label8);
+            groupBox6.Controls.Add(Exam_Throttle);
+            groupBox6.Location = new Point(19, 261);
+            groupBox6.Name = "groupBox6";
+            groupBox6.Size = new Size(245, 307);
+            groupBox6.TabIndex = 10;
+            groupBox6.TabStop = false;
+            groupBox6.Text = "Contorl Panels";
+            // 
+            // Value_Pitch
+            // 
+            Value_Pitch.AutoSize = true;
+            Value_Pitch.Location = new Point(177, 152);
+            Value_Pitch.Name = "Value_Pitch";
+            Value_Pitch.Size = new Size(13, 15);
+            Value_Pitch.TabIndex = 9;
+            Value_Pitch.Text = "0";
+            // 
+            // Value_Throttle
+            // 
+            Value_Throttle.AutoSize = true;
+            Value_Throttle.Location = new Point(6, 143);
+            Value_Throttle.Name = "Value_Throttle";
+            Value_Throttle.Size = new Size(13, 15);
+            Value_Throttle.TabIndex = 8;
+            Value_Throttle.Text = "0";
+            // 
+            // Exam_Elecator_Pitch
+            // 
+            Exam_Elecator_Pitch.Location = new Point(126, 64);
+            Exam_Elecator_Pitch.Maximum = 5;
+            Exam_Elecator_Pitch.Minimum = -5;
+            Exam_Elecator_Pitch.Name = "Exam_Elecator_Pitch";
+            Exam_Elecator_Pitch.Orientation = Orientation.Vertical;
+            Exam_Elecator_Pitch.Size = new Size(45, 223);
+            Exam_Elecator_Pitch.TabIndex = 7;
+            Exam_Elecator_Pitch.TickStyle = TickStyle.Both;
+            Exam_Elecator_Pitch.Scroll += button1_Click;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(125, 28);
+            label6.Name = "label6";
+            label6.Size = new Size(79, 15);
+            label6.TabIndex = 6;
+            label6.Text = "Elevator Pitch";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(34, 28);
+            label8.Name = "label8";
+            label8.Size = new Size(49, 15);
+            label8.TabIndex = 4;
+            label8.Text = "Throttle";
+            // 
+            // Exam_Throttle
+            // 
+            Exam_Throttle.Location = new Point(50, 64);
+            Exam_Throttle.Maximum = 100;
+            Exam_Throttle.Name = "Exam_Throttle";
+            Exam_Throttle.Orientation = Orientation.Vertical;
+            Exam_Throttle.Size = new Size(45, 223);
+            Exam_Throttle.TabIndex = 4;
+            Exam_Throttle.TickFrequency = 10;
+            Exam_Throttle.TickStyle = TickStyle.Both;
+            Exam_Throttle.Scroll += button1_Click;
+            // 
+            // label2
+            // 
+            label2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            label2.AutoSize = true;
+            label2.Location = new Point(273, 287);
+            label2.Name = "label2";
+            label2.Size = new Size(599, 60);
+            label2.TabIndex = 16;
+            label2.Text = resources.GetString("label2.Text");
+            // 
+            // Next_page1
+            // 
+            Next_page1.Location = new Point(801, 495);
+            Next_page1.Name = "Next_page1";
+            Next_page1.Size = new Size(105, 23);
+            Next_page1.TabIndex = 23;
+            Next_page1.Text = "Next page";
+            Next_page1.UseVisualStyleBackColor = true;
+            Next_page1.Click += button1_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1005, 583);
+            Controls.Add(panel2);
+            Controls.Add(panel1);
+            Controls.Add(menuStrip2);
             Controls.Add(groupBox5);
             Controls.Add(groupBox4);
             Controls.Add(groupBox3);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
+            MainMenuStrip = menuStrip2;
             Name = "Form1";
             Text = "23104223";
             Load += Form1_Load;
@@ -633,12 +1137,32 @@
             ((System.ComponentModel.ISupportInitialize)Throttle).EndInit();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             groupBox5.ResumeLayout(false);
             groupBox5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)Data_Tabel).EndInit();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)Data_Tabel).EndInit();
+            menuStrip2.ResumeLayout(false);
+            menuStrip2.PerformLayout();
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
+            panel3.ResumeLayout(false);
+            panel3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            menuStrip3.ResumeLayout(false);
+            menuStrip3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
+            groupBox6.ResumeLayout(false);
+            groupBox6.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)Exam_Elecator_Pitch).EndInit();
+            ((System.ComponentModel.ISupportInitialize)Exam_Throttle).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -704,5 +1228,58 @@
         private DataGridViewTextBoxColumn tbl_Throttle;
         private DataGridViewTextBoxColumn tBL_Elevator_Pitch;
         private DataGridViewTextBoxColumn Warning_Code;
+        private MenuStrip menuStrip2;
+        private ToolStripMenuItem guideToolStripMenuItem;
+        private Panel panel1;
+        private Label label1;
+        private PictureBox pictureBox2;
+        private PictureBox pictureBox1;
+        private Button Next_page;
+        private Button Close_the_Guide;
+        private Panel panel2;
+        private Button Close_the_Guide1;
+        private Label label2;
+        private GroupBox groupBox6;
+        private Label Value_Pitch;
+        private Label Value_Throttle;
+        private TrackBar Exam_Elecator_Pitch;
+        private Label label6;
+        private Label label8;
+        private TrackBar Exam_Throttle;
+        private PictureBox pictureBox3;
+        private PictureBox pictureBox4;
+        private Panel panel3;
+        private DataGridView dataGridView1;
+        private MenuStrip menuStrip3;
+        private ToolStripMenuItem tableToolStripMenuItem1;
+        private ToolStripMenuItem addToolStripMenuItem1;
+        private ToolStripMenuItem deleteToolStripMenuItem1;
+        private ToolStripMenuItem Add_Date;
+        private ToolStripMenuItem Add_Altitude;
+        private ToolStripMenuItem Add_Speed;
+        private ToolStripMenuItem Add_Pitch;
+        private ToolStripMenuItem Add_Vertical_Speed;
+        private ToolStripMenuItem Add_Throttle;
+        private ToolStripMenuItem Add_Elevator_Pitch;
+        private ToolStripMenuItem Add_Warning_Code;
+        private ToolStripMenuItem Delete_Date;
+        private ToolStripMenuItem altitudeToolStripMenuItem3;
+        private ToolStripMenuItem Delete_Speed;
+        private ToolStripMenuItem Delete_Pitch;
+        private ToolStripMenuItem Delete_Vertical_Speed;
+        private ToolStripMenuItem Delete_Throttle;
+        private ToolStripMenuItem Delete_Elevator_Pitch;
+        private ToolStripMenuItem Delete_Warning_Code;
+        private DataGridViewTextBoxColumn Example_Date;
+        private DataGridViewTextBoxColumn Example_Altitude;
+        private DataGridViewTextBoxColumn Example_Speed;
+        private DataGridViewTextBoxColumn Example_Pitch;
+        private DataGridViewTextBoxColumn Example_Vertical_Speed;
+        private DataGridViewTextBoxColumn Example_Throttle;
+        private DataGridViewTextBoxColumn Example_Elevator_Pitch;
+        private DataGridViewTextBoxColumn Example_Warning_Code;
+        private Button Close_the_Guide2;
+        private Button Next_page1;
+        private Label label3;
     }
 }
