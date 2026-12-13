@@ -117,11 +117,18 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="lblExplain.Text" xml:space="preserve">
+    <value>First, open the Flight Simulator demo. At the top of the window, under Connection Details,
+ you'll see the current IP address and port number (in this example, 172.16.26.110 and 9999). 
+Type these into the IP Address and Port fields in the Connection section. 
+Next, click Open Port, then click Connect.
+ The connection status should change to "Connected".</value>
+  </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="pictureBox2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="Picture2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAOsAAADXCAYAAAD7sqYDAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vwAADr8BOAVTJAAADIFJREFUeF7t3c1q20wYhmGfVA05G21yJIF4GchpeJ1NP3oGrSldldBsk7Tkr82i
+        vAAADrwBlbxySQAADIFJREFUeF7t3c1q20wYhmGfVA05G21yJIF4GchpeJ1NP3oGrSldldBsk7Tkr82i
         kJLOx0iyLY1G0lPb8juKb8FFseW/jOa2ZJdEk6enJ7etnz9/HrRfv37hgD0/P+/FJAxvE+HkPTThxsNh
         CaMayk5iBTA8YgVGgliBkSBWYCSIFRgJYgVGgliBkSBWYCSIFRgJYgVGgliBkSBWYCSIFRgJYgVGYstY
         F+703cRNJqV3p27RuE0iFqfu3eSdO11E1gEjsHms+eSfuGxev+60etnU3GXEiTdkw1iLPWot1OQQK96W
@@ -177,10 +184,10 @@
         HLECxtTmorEC2K+ww5hGrADSRKzASBArMBLECowEsQIj8T/WfxFn1HfZcQAAAABJRU5ErkJggg==
 </value>
   </data>
-  <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="Picture1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAicAAABeCAYAAAD44rT9AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vwAADr8BOAVTJAAADddJREFUeF7t3d1u40QYxvHcVCy1V+OT5JSLQGqOUCu0d+Hj9gDEHYCFOEItiDOW
+        vQAADr0BR/uQrQAADddJREFUeF7t3d1u40QYxvHcVCy1V+OT5JSLQGqOUCu0d+Hj9gDEHYCFOEItiDOW
         ZflYaZH4Egx6xx53/HrGGZe4ntT/ET/RTOzxOHU8T8ZOd/P+/XsDAACQi42uAAAAWBLhBAAAZGXz7t07
         AwAAkAvCCQAAyArhBAAAZIVwAgAAskI4AQAAWSGcAACArBBOAABAVggnAAAgK4QTAACQFcIJAADIyuRw
         Ul+VZrvZmI3Ybk1Z1YNlzlp99bh/1on3UdrfXpla1wMAAGtSOKmvtmazvTJV3dbVlSk3W3PlHj83f6A/

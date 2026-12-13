@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="pictureBox4.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="picture.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAA18AAAD0CAYAAABkdZzZAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
         vAAADrwBlbxySQAA/7JJREFUeF7snQeUVFW295vO3eTQ5AxNbqCbnHOQLElEUEGCoqKAIogKJhQlZwRB
@@ -1247,7 +1247,7 @@
         Xe2KMuRhvDPuoc/5MbvL7LnnnuFQwzfffNM35xRFURRlKPK/q1BJ8W5gUTEAAAAASUVORK5CYII=
 </value>
   </data>
-  <data name="pictureBox3.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="picture2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAALQAAABSCAYAAAD90P6tAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
         vAAADrwBlbxySQAABLRJREFUeF7tnT1O9DAQQPdaOVCOg9JwlTQgbgAIUa0iahCIghqEjJxfZ2xvnF3D
@@ -1273,7 +1273,7 @@
         oUEVCA2qQGhQBUKDKhAaVPEDRtLemSivDKgAAAAASUVORK5CYII=
 </value>
   </data>
-  <data name="label2.Text" xml:space="preserve">
+  <data name="lbl_text.Text" xml:space="preserve">
     <value>Now you'll see the Flight Simulator demo. Click Start Simulation and the simulation will begin.
 The program has two controls: Throttle and Elevator Pitch. 
 The throttle controls the airspeed. As the screenshot above shows, raising the throttle makes the airspeed go up. 

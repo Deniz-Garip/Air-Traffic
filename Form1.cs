@@ -1,37 +1,39 @@
 ﻿using Messaging;
-using Microsoft.VisualBasic;
-using System.ComponentModel;
-using System.Diagnostics.Eventing.Reader;
 using System.Net;
 using System.Net.Sockets;
-using System.Reflection.Emit;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using static System.Net.Mime.MediaTypeNames; // This line seems to be incomplete or incorrect. It might be a typo or an unnecessary import.
-using static System.Runtime.InteropServices.JavaScript.JSType; // This line seems to be incomplete or incorrect. It might be a typo or an unnecessary import.
+
 
 namespace Air_Traffic
 {
+    public delegate void ControlsUpdateHandler(ControlsUpdate update);
+    public delegate void TelemetryUpdateHandler(TelemetryUpdate telemetry);
+    public delegate void WarningHandler(string message);
     public partial class Form1 : Form
     {
-        private Connections connect = new Connections();
+        private RemoteFlightController connect = new RemoteFlightController();
+
 
 
         private bool found = true;
         private bool connected = false;
         List<string> name = new List<string>();
-       
+        private TelemetryUpdate lastTelemetry; 
+
         public Form1()
         {
             InitializeComponent();
             conection(connected);
+            connect.TelemetryReceived += new TelemetryUpdateHandler(ShowMessage);
+            connect.WarningReceived += new WarningHandler(ShowWarning);
+            connect.ControlsSent += new ControlsUpdateHandler(ShowSentControls);
 
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
-
 
         }
 
@@ -48,7 +50,7 @@ namespace Air_Traffic
                 connect.Connect(ip, PORT, ref x);
                 conection(x);
                 connect.test();
-                StartListening();
+                connect.StartListening();
 
             }
 
@@ -102,49 +104,39 @@ namespace Air_Traffic
                 Disconnect.Enabled = false;
             }
         }
-        private void SendControls()
+
+
+
+        private void SendControls() 
         {
-
-
             double throttle = Throttle.Value;
             double pitch = Elevator_Pitch.Value;
+            connect.SendControls(throttle, pitch);
 
-            ControlsUpdate update = new ControlsUpdate(throttle, pitch);
-            string json = JsonSerializer.Serialize(update, AppJsonContext.Default.ControlsUpdate);
-            connect.Send(json);
         }
 
-        private void StartListening()
+        private void ShowWarning(string message) 
         {
-            Thread listeningThread = new Thread(ListenLoop);
-            listeningThread.IsBackground = true;
-            listeningThread.Start();
-        }
-
-        private void ListenLoop()
-        {
-
-            while (true)
+            if (this.InvokeRequired)
             {
-                string response = connect.Listen();
-                System.Diagnostics.Debug.WriteLine("RAW: " + response);
-
-                Messaging.TelemetryUpdate? telemetryUpdate =
-                JsonSerializer.Deserialize(response, AppJsonContext.Default.TelemetryUpdate);
-                ShowMessage(telemetryUpdate);
-            }
-
-
-        }
-        private void ShowMessage(Messaging.TelemetryUpdate data)
-        {
-
-            if (InvokeRequired)
-            {
-                Invoke(() => ShowMessage(data));
+                this.Invoke(new WarningHandler(ShowWarning), new object[] { message });
                 return;
             }
 
+            lblWarning_Code.Text = message;
+
+        }
+
+
+        private void ShowMessage(Messaging.TelemetryUpdate data)
+        {
+            if (this.InvokeRequired)
+            {
+                this.Invoke(new TelemetryUpdateHandler(ShowMessage), new object[] { data });
+                return;
+            }
+
+            lastTelemetry = data;
 
             Altitude_textBox.Text = data.Altitude.ToString();
             Speed_textBox.Text = data.Speed.ToString();
@@ -154,62 +146,45 @@ namespace Air_Traffic
             Throttle_textBox.Text = data.Throttle.ToString();
             Elevator_Pitch_textBox.Text = data.ElevatorPitch.ToString();
 
-
-            DateTime now = DateTime.Now;
+            if (data.WarningCode == 0)
+            {
+                lblWarning_Code.Text = "";
+            }
+        }
+        private void ShowSentControls(ControlsUpdate update) 
+        {
             Data_Tabel.Rows.Insert(0);
+
             if (!name.Contains("Date"))
-            {
-                Data_Tabel.Rows[0].Cells["Date"].Value = now;
-            }
-            else if (!name.Contains("Altitude"))
-            {
-                Data_Tabel.Rows[0].Cells["Altitude"].Value = data.Altitude;
-            }
-            else if (!name.Contains("Speed"))
-            {
-                Data_Tabel.Rows[0].Cells["Speed"].Value = data.Speed;
-            }
-            else if (!name.Contains("Vertical_Speeds"))
-            {
-                Data_Tabel.Rows[0].Cells["Vertical_Speed"].Value = data.VerticalSpeed;
-            }
-            else if (!name.Contains("Pitch"))
-            {
-                Data_Tabel.Rows[0].Cells["Pitch"].Value = data.Pitch;
-            }
-            else if (!name.Contains("Warning_Code"))
-            {
-                Data_Tabel.Rows[0].Cells["Warning_Code"].Value = data.WarningCode;
-            }
-            else if (!name.Contains("tbl_Throttle"))
-            {
-                Data_Tabel.Rows[0].Cells["tbl_Throttle"].Value = data.Throttle;
-            }
-            else if (!name.Contains("tBL_Elevator_Pitch"))
-            {
-                Data_Tabel.Rows[0].Cells["tBL_Elevator_Pitch"].Value = data.ElevatorPitch;
-            }
+                Data_Tabel.Rows[0].Cells["Table_Date"].Value = DateTime.Now;
 
+            if (!name.Contains("Throttle"))
+                Data_Tabel.Rows[0].Cells["Table_Throttle"].Value = update.Throttle;
 
+            if (!name.Contains("Elevator_Pitch"))
+                Data_Tabel.Rows[0].Cells["Table_Elevator_Pitch"].Value = update.ElevatorPitch;
 
-            if (data.WarningCode == 1)
-            {
-                lblWarning_Code.Text = "Low altitude: below 1000 ft. Climb above 1000 ft.";
+            if (!name.Contains("Altitude"))
+                Data_Tabel.Rows[0].Cells["Table_Altitude"].Value = lastTelemetry.Altitude;
 
-            }
-            else if (data.WarningCode == 2)
-            {
-                lblWarning_Code.Text = "Stall risk: pitch > 25° and speed < 200 knots. Increase throttle or lower the nose.";
+            if (!name.Contains("Speed"))
+                Data_Tabel.Rows[0].Cells["Table_Speed"].Value = lastTelemetry.Speed;
 
-            }
+            if (!name.Contains("Pitch"))
+                Data_Tabel.Rows[0].Cells["Table_Pitch"].Value = lastTelemetry.Pitch;
 
+            if (!name.Contains("Vertical_Speed"))
+                Data_Tabel.Rows[0].Cells["Table_Vertical_Speed"].Value = lastTelemetry.VerticalSpeed;
+
+            if (!name.Contains("Warning_Code"))
+                Data_Tabel.Rows[0].Cells["Table_Warning_Code"].Value = lastTelemetry.WarningCode;
         }
 
         private void throttleToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ToolStripMenuItem tabel = (ToolStripMenuItem)sender;
 
-            string columnName = tabel.Name.Replace("Delete_", "Table_");   
+            string columnName = tabel.Name.Replace("Delete_", "Table_");
 
 
             if (!Data_Tabel.Columns.Contains(columnName))
@@ -263,8 +238,8 @@ namespace Air_Traffic
         {
             ToolStripMenuItem tabel = (ToolStripMenuItem)sender;
             string columnName = tabel.Name.Replace("Add_", "Table_");
-           
-            if(Data_Tabel.Columns.Contains(columnName))
+
+            if (Data_Tabel.Columns.Contains(columnName))
             {
                 MessageBox.Show("Column already exists.");
                 return;
@@ -308,23 +283,37 @@ namespace Air_Traffic
 
         }
 
-          private void guideToolStripMenuItem_Click(object sender, EventArgs e)
-             {
+        private void guideToolStripMenuItem_Click(object sender, EventArgs e)
+        {
 
-                    Form2 f2 =new Form2();
-                f2.Show();
-         
+            Form2 f2 = new Form2();
+            f2.Show();
+
 
         }
-    }
-    public class Connections
-    {
 
+        private void Close_the_program_Click(object sender, EventArgs e)
+        {
+            this.Close();
+
+        }
+
+
+    }
+
+
+
+    public class RemoteFlightController
+    {
+        public event ControlsUpdateHandler ControlsSent;
+        public event TelemetryUpdateHandler TelemetryReceived;
+        public event WarningHandler WarningReceived;
 
         private TcpClient client;
         private NetworkStream stream;
         public void Connect(string ip, int port, ref bool connected)
         {
+         
 
             client = new TcpClient(ip, port);
             stream = client.GetStream();
@@ -352,12 +341,18 @@ namespace Air_Traffic
 
         public void Send(string message)
         {
-            if (stream == null)
-            {
-                return;
-            }
+          
             byte[] data = Encoding.ASCII.GetBytes(message);
             stream.Write(data, 0, data.Length);
+        }
+
+        public void SendControls(double throttle, double pitch) 
+        {
+            ControlsUpdate update = new ControlsUpdate(throttle, pitch);
+            string json = JsonSerializer.Serialize(update, AppJsonContext.Default.ControlsUpdate);
+            Send(json);
+
+            ControlsSent.Invoke(update);
         }
 
         public string Listen()
@@ -372,8 +367,38 @@ namespace Air_Traffic
             }
 
         }
-    }
 
+        public void StartListening()
+        {
+            Thread listeningThread = new Thread(ListenLoop);
+            listeningThread.IsBackground = true;
+            listeningThread.Start();
+        }
+
+        private void ListenLoop() //bakcagim
+        {
+            while (true)
+            {
+                string response = Listen();
+
+                TelemetryUpdate telemetryUpdate = JsonSerializer.Deserialize(response, AppJsonContext.Default.TelemetryUpdate);
+
+                // I will check
+                TelemetryReceived.Invoke(telemetryUpdate);
+
+                if (telemetryUpdate.WarningCode == 1)         
+                {
+                    WarningReceived.Invoke("Low altitude: below 1000 ft. Climb above 1000 ft.");
+                }
+                else if (telemetryUpdate.WarningCode == 2)
+                {
+                    WarningReceived.Invoke("Stall risk: pitch > 25° and speed < 200 knots. Increase throttle or lower the nose.");
+                }
+            }
+        }
+
+
+    }
 
     [JsonSerializable(typeof(ControlsUpdate))]
     [JsonSerializable(typeof(TelemetryUpdate))]

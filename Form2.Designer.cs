@@ -30,27 +30,38 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form2));
             groupBox1 = new GroupBox();
+            lblExplain = new Label();
             Next_page = new Button();
             Close_guide = new Button();
-            pictureBox2 = new PictureBox();
-            pictureBox1 = new PictureBox();
+            Picture2 = new PictureBox();
+            Picture1 = new PictureBox();
             groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)Picture2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)Picture1).BeginInit();
             SuspendLayout();
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(lblExplain);
             groupBox1.Controls.Add(Next_page);
             groupBox1.Controls.Add(Close_guide);
-            groupBox1.Controls.Add(pictureBox2);
-            groupBox1.Controls.Add(pictureBox1);
+            groupBox1.Controls.Add(Picture2);
+            groupBox1.Controls.Add(Picture1);
             groupBox1.Location = new Point(1, 12);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(819, 435);
             groupBox1.TabIndex = 22;
             groupBox1.TabStop = false;
             groupBox1.Text = "Guide:1";
+            // 
+            // lblExplain
+            // 
+            lblExplain.AutoSize = true;
+            lblExplain.Location = new Point(255, 169);
+            lblExplain.Name = "lblExplain";
+            lblExplain.Size = new Size(490, 75);
+            lblExplain.TabIndex = 24;
+            lblExplain.Text = resources.GetString("lblExplain.Text");
             // 
             // Next_page
             // 
@@ -72,23 +83,23 @@
             Close_guide.UseVisualStyleBackColor = true;
             Close_guide.Click += Close_guide_Click;
             // 
-            // pictureBox2
+            // Picture2
             // 
-            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
-            pictureBox2.Location = new Point(6, 117);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(222, 198);
-            pictureBox2.TabIndex = 1;
-            pictureBox2.TabStop = false;
+            Picture2.Image = (Image)resources.GetObject("Picture2.Image");
+            Picture2.Location = new Point(6, 117);
+            Picture2.Name = "Picture2";
+            Picture2.Size = new Size(222, 198);
+            Picture2.TabIndex = 1;
+            Picture2.TabStop = false;
             // 
-            // pictureBox1
+            // Picture1
             // 
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(6, 22);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(553, 89);
-            pictureBox1.TabIndex = 0;
-            pictureBox1.TabStop = false;
+            Picture1.Image = (Image)resources.GetObject("Picture1.Image");
+            Picture1.Location = new Point(6, 22);
+            Picture1.Name = "Picture1";
+            Picture1.Size = new Size(553, 89);
+            Picture1.TabIndex = 0;
+            Picture1.TabStop = false;
             // 
             // Form2
             // 
@@ -97,18 +108,20 @@
             ClientSize = new Size(817, 450);
             Controls.Add(groupBox1);
             Name = "Form2";
-            Text = "Form2";
+            Text = "23104223";
             groupBox1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            groupBox1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)Picture2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)Picture1).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
         private GroupBox groupBox1;
-        private PictureBox pictureBox1;
-        private PictureBox pictureBox2;
+        private PictureBox Picture1;
+        private PictureBox Picture2;
         private Button Next_page;
         private Button Close_guide;
+        private Label lblExplain;
     }
 }

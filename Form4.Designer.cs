@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Close_the_Guide2 = new Button();
-            label3 = new Label();
+            Close_Guide2 = new Button();
+            lbl_text = new Label();
             Data_Tabel = new DataGridView();
             Example_Date = new DataGridViewTextBoxColumn();
             Example_Altitude = new DataGridViewTextBoxColumn();
@@ -63,24 +63,24 @@
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
-            // Close_the_Guide2
+            // Close_Guide2
             // 
-            Close_the_Guide2.Location = new Point(644, 36);
-            Close_the_Guide2.Name = "Close_the_Guide2";
-            Close_the_Guide2.Size = new Size(105, 23);
-            Close_the_Guide2.TabIndex = 22;
-            Close_the_Guide2.Text = "Close the Guide";
-            Close_the_Guide2.UseVisualStyleBackColor = true;
-            Close_the_Guide2.Click += Close_the_Guide2_Click;
+            Close_Guide2.Location = new Point(644, 36);
+            Close_Guide2.Name = "Close_Guide2";
+            Close_Guide2.Size = new Size(105, 23);
+            Close_Guide2.TabIndex = 22;
+            Close_Guide2.Text = "Close the Guide";
+            Close_Guide2.UseVisualStyleBackColor = true;
+            Close_Guide2.Click += Close_the_Guide2_Click;
             // 
-            // label3
+            // lbl_text
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(250, 141);
-            label3.Name = "label3";
-            label3.Size = new Size(38, 15);
-            label3.TabIndex = 20;
-            label3.Text = "label3";
+            lbl_text.AutoSize = true;
+            lbl_text.Location = new Point(250, 141);
+            lbl_text.Name = "lbl_text";
+            lbl_text.Size = new Size(38, 15);
+            lbl_text.TabIndex = 20;
+            lbl_text.Text = "label3";
             // 
             // Data_Tabel
             // 
@@ -225,56 +225,56 @@
             // Delete_Date
             // 
             Delete_Date.Name = "Delete_Date";
-            Delete_Date.Size = new Size(180, 22);
+            Delete_Date.Size = new Size(150, 22);
             Delete_Date.Text = "Date";
             Delete_Date.Click += Delete_Date_Click;
             // 
             // Delete_Altitude
             // 
             Delete_Altitude.Name = "Delete_Altitude";
-            Delete_Altitude.Size = new Size(180, 22);
+            Delete_Altitude.Size = new Size(150, 22);
             Delete_Altitude.Text = "Altitude";
             Delete_Altitude.Click += Delete_Date_Click;
             // 
             // Delete_Speed
             // 
             Delete_Speed.Name = "Delete_Speed";
-            Delete_Speed.Size = new Size(180, 22);
+            Delete_Speed.Size = new Size(150, 22);
             Delete_Speed.Text = "Speed";
             Delete_Speed.Click += Delete_Date_Click;
             // 
             // Delete_Pitch
             // 
             Delete_Pitch.Name = "Delete_Pitch";
-            Delete_Pitch.Size = new Size(180, 22);
+            Delete_Pitch.Size = new Size(150, 22);
             Delete_Pitch.Text = "Pitch";
             Delete_Pitch.Click += Delete_Date_Click;
             // 
             // Delete_Vertical_Speed
             // 
             Delete_Vertical_Speed.Name = "Delete_Vertical_Speed";
-            Delete_Vertical_Speed.Size = new Size(180, 22);
+            Delete_Vertical_Speed.Size = new Size(150, 22);
             Delete_Vertical_Speed.Text = "Vertical Speed";
             Delete_Vertical_Speed.Click += Delete_Date_Click;
             // 
             // Delete_Throttle
             // 
             Delete_Throttle.Name = "Delete_Throttle";
-            Delete_Throttle.Size = new Size(180, 22);
+            Delete_Throttle.Size = new Size(150, 22);
             Delete_Throttle.Text = "Throttle";
             Delete_Throttle.Click += Delete_Date_Click;
             // 
             // Delete_Elevator_Pitch
             // 
             Delete_Elevator_Pitch.Name = "Delete_Elevator_Pitch";
-            Delete_Elevator_Pitch.Size = new Size(180, 22);
+            Delete_Elevator_Pitch.Size = new Size(150, 22);
             Delete_Elevator_Pitch.Text = "Elevator Pitch";
             Delete_Elevator_Pitch.Click += Delete_Date_Click;
             // 
             // Delete_Warning_Code
             // 
             Delete_Warning_Code.Name = "Delete_Warning_Code";
-            Delete_Warning_Code.Size = new Size(180, 22);
+            Delete_Warning_Code.Size = new Size(150, 22);
             Delete_Warning_Code.Text = "Warning Code";
             Delete_Warning_Code.Click += Delete_Date_Click;
             // 
@@ -283,13 +283,13 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(761, 439);
-            Controls.Add(label3);
-            Controls.Add(Close_the_Guide2);
+            Controls.Add(lbl_text);
+            Controls.Add(Close_Guide2);
             Controls.Add(Data_Tabel);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "Form4";
-            Text = "Form4";
+            Text = "23104223";
             ((System.ComponentModel.ISupportInitialize)Data_Tabel).EndInit();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
@@ -298,8 +298,8 @@
         }
 
         #endregion
-        private Button Close_the_Guide2;
-        private Label label3;
+        private Button Close_Guide2;
+        private Label lbl_text;
         private DataGridView Data_Tabel;
         private MenuStrip menuStrip1;
         private ToolStripMenuItem tableToolStripMenuItem;

@@ -29,61 +29,61 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form3));
-            Close_the_Guide1 = new Button();
-            pictureBox4 = new PictureBox();
-            pictureBox3 = new PictureBox();
+            Close_Guide1 = new Button();
+            picture = new PictureBox();
+            picture2 = new PictureBox();
             groupBox6 = new GroupBox();
             Value_Pitch = new Label();
             Value_Throttle = new Label();
-            Exam_Elecator_Pitch = new TrackBar();
-            label6 = new Label();
-            label8 = new Label();
+            Exam_Elevator_Pitch = new TrackBar();
+            Elevator_Pitch = new Label();
+            Throttle = new Label();
             Exam_Throttle = new TrackBar();
-            label2 = new Label();
+            lbl_text = new Label();
             Next_page1 = new Button();
-            ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picture).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picture2).BeginInit();
             groupBox6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)Exam_Elecator_Pitch).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)Exam_Elevator_Pitch).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Exam_Throttle).BeginInit();
             SuspendLayout();
             // 
-            // Close_the_Guide1
+            // Close_Guide1
             // 
-            Close_the_Guide1.Location = new Point(880, 12);
-            Close_the_Guide1.Name = "Close_the_Guide1";
-            Close_the_Guide1.Size = new Size(105, 23);
-            Close_the_Guide1.TabIndex = 18;
-            Close_the_Guide1.Text = "Close the Guide";
-            Close_the_Guide1.UseVisualStyleBackColor = true;
-            Close_the_Guide1.Click += Close_the_Guide1_Click;
+            Close_Guide1.Location = new Point(880, 12);
+            Close_Guide1.Name = "Close_Guide1";
+            Close_Guide1.Size = new Size(105, 23);
+            Close_Guide1.TabIndex = 18;
+            Close_Guide1.Text = "Close the Guide";
+            Close_Guide1.UseVisualStyleBackColor = true;
+            Close_Guide1.Click += Close_the_Guide1_Click;
             // 
-            // pictureBox4
+            // picture
             // 
-            pictureBox4.Image = (Image)resources.GetObject("pictureBox4.Image");
-            pictureBox4.Location = new Point(12, 60);
-            pictureBox4.Name = "pictureBox4";
-            pictureBox4.Size = new Size(853, 228);
-            pictureBox4.TabIndex = 20;
-            pictureBox4.TabStop = false;
+            picture.Image = (Image)resources.GetObject("picture.Image");
+            picture.Location = new Point(12, 27);
+            picture.Name = "picture";
+            picture.Size = new Size(853, 256);
+            picture.TabIndex = 20;
+            picture.TabStop = false;
             // 
-            // pictureBox3
+            // picture2
             // 
-            pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
-            pictureBox3.Location = new Point(805, 433);
-            pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(180, 82);
-            pictureBox3.SizeMode = PictureBoxSizeMode.AutoSize;
-            pictureBox3.TabIndex = 19;
-            pictureBox3.TabStop = false;
+            picture2.Image = (Image)resources.GetObject("picture2.Image");
+            picture2.Location = new Point(805, 433);
+            picture2.Name = "picture2";
+            picture2.Size = new Size(180, 82);
+            picture2.SizeMode = PictureBoxSizeMode.AutoSize;
+            picture2.TabIndex = 19;
+            picture2.TabStop = false;
             // 
             // groupBox6
             // 
             groupBox6.Controls.Add(Value_Pitch);
             groupBox6.Controls.Add(Value_Throttle);
-            groupBox6.Controls.Add(Exam_Elecator_Pitch);
-            groupBox6.Controls.Add(label6);
-            groupBox6.Controls.Add(label8);
+            groupBox6.Controls.Add(Exam_Elevator_Pitch);
+            groupBox6.Controls.Add(Elevator_Pitch);
+            groupBox6.Controls.Add(Throttle);
             groupBox6.Controls.Add(Exam_Throttle);
             groupBox6.Location = new Point(55, 300);
             groupBox6.Name = "groupBox6";
@@ -110,34 +110,34 @@
             Value_Throttle.TabIndex = 8;
             Value_Throttle.Text = "0";
             // 
-            // Exam_Elecator_Pitch
+            // Exam_Elevator_Pitch
             // 
-            Exam_Elecator_Pitch.Location = new Point(126, 64);
-            Exam_Elecator_Pitch.Maximum = 5;
-            Exam_Elecator_Pitch.Minimum = -5;
-            Exam_Elecator_Pitch.Name = "Exam_Elecator_Pitch";
-            Exam_Elecator_Pitch.Orientation = Orientation.Vertical;
-            Exam_Elecator_Pitch.Size = new Size(45, 223);
-            Exam_Elecator_Pitch.TabIndex = 7;
-            Exam_Elecator_Pitch.TickStyle = TickStyle.Both;
+            Exam_Elevator_Pitch.Location = new Point(126, 64);
+            Exam_Elevator_Pitch.Maximum = 5;
+            Exam_Elevator_Pitch.Minimum = -5;
+            Exam_Elevator_Pitch.Name = "Exam_Elevator_Pitch";
+            Exam_Elevator_Pitch.Orientation = Orientation.Vertical;
+            Exam_Elevator_Pitch.Size = new Size(45, 223);
+            Exam_Elevator_Pitch.TabIndex = 7;
+            Exam_Elevator_Pitch.TickStyle = TickStyle.Both;
             // 
-            // label6
+            // Elevator_Pitch
             // 
-            label6.AutoSize = true;
-            label6.Location = new Point(125, 28);
-            label6.Name = "label6";
-            label6.Size = new Size(79, 15);
-            label6.TabIndex = 6;
-            label6.Text = "Elevator Pitch";
+            Elevator_Pitch.AutoSize = true;
+            Elevator_Pitch.Location = new Point(126, 28);
+            Elevator_Pitch.Name = "Elevator_Pitch";
+            Elevator_Pitch.Size = new Size(79, 15);
+            Elevator_Pitch.TabIndex = 6;
+            Elevator_Pitch.Text = "Elevator Pitch";
             // 
-            // label8
+            // Throttle
             // 
-            label8.AutoSize = true;
-            label8.Location = new Point(34, 28);
-            label8.Name = "label8";
-            label8.Size = new Size(49, 15);
-            label8.TabIndex = 4;
-            label8.Text = "Throttle";
+            Throttle.AutoSize = true;
+            Throttle.Location = new Point(34, 28);
+            Throttle.Name = "Throttle";
+            Throttle.Size = new Size(49, 15);
+            Throttle.TabIndex = 4;
+            Throttle.Text = "Throttle";
             // 
             // Exam_Throttle
             // 
@@ -151,15 +151,15 @@
             Exam_Throttle.TickStyle = TickStyle.Both;
             Exam_Throttle.Scroll += Exam_Throttle_Scroll;
             // 
-            // label2
+            // lbl_text
             // 
-            label2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            label2.AutoSize = true;
-            label2.Location = new Point(306, 328);
-            label2.Name = "label2";
-            label2.Size = new Size(599, 60);
-            label2.TabIndex = 16;
-            label2.Text = resources.GetString("label2.Text");
+            lbl_text.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lbl_text.AutoSize = true;
+            lbl_text.Location = new Point(306, 328);
+            lbl_text.Name = "lbl_text";
+            lbl_text.Size = new Size(599, 60);
+            lbl_text.TabIndex = 16;
+            lbl_text.Text = resources.GetString("lbl_text.Text");
             // 
             // Next_page1
             // 
@@ -176,36 +176,36 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1017, 606);
-            Controls.Add(pictureBox3);
-            Controls.Add(Close_the_Guide1);
+            Controls.Add(picture2);
+            Controls.Add(Close_Guide1);
             Controls.Add(Next_page1);
-            Controls.Add(pictureBox4);
-            Controls.Add(label2);
+            Controls.Add(picture);
+            Controls.Add(lbl_text);
             Controls.Add(groupBox6);
             Name = "Form3";
-            Text = "Form3";
-            ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
+            Text = "23104223";
+            ((System.ComponentModel.ISupportInitialize)picture).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picture2).EndInit();
             groupBox6.ResumeLayout(false);
             groupBox6.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)Exam_Elecator_Pitch).EndInit();
+            ((System.ComponentModel.ISupportInitialize)Exam_Elevator_Pitch).EndInit();
             ((System.ComponentModel.ISupportInitialize)Exam_Throttle).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-        private Button Close_the_Guide1;
-        private PictureBox pictureBox4;
-        private PictureBox pictureBox3;
+        private Button Close_Guide1;
+        private PictureBox picture;
+        private PictureBox picture2;
         private GroupBox groupBox6;
         private Label Value_Pitch;
         private Label Value_Throttle;
-        private TrackBar Exam_Elecator_Pitch;
-        private Label label6;
-        private Label label8;
+        private TrackBar Exam_Elevator_Pitch;
+        private Label Elevator_Pitch;
+        private Label Throttle;
         private TrackBar Exam_Throttle;
-        private Label label2;
+        private Label lbl_text;
         private Button Next_page1;
     }
 }

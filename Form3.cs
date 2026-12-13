@@ -36,10 +36,10 @@ namespace Air_Traffic
                 double throttle_value = Exam_Throttle.Value;
                 Value_Throttle.Text = throttle_value + "%";
             }
-            else if (trackBar == Exam_Elecator_Pitch)
+            else if (trackBar == Exam_Elevator_Pitch)
             {
 
-                double pitch_value = Exam_Elecator_Pitch.Value;
+                double pitch_value = Exam_Elevator_Pitch.Value;
                 Value_Pitch.Text = pitch_value + "%";
             }
         }
